@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Products & Services | NexLi</title>
+  <meta name="description" content="Discover products and services from independent sellers on NexLi.">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+
+  <style>
+    :root {
+      --navy: #071a35;
+      --navy-light: #102b50;
+      --gold: #d9a928;
+      --gold-light: #f0ca68;
+      --white: #ffffff;
+      --muted: #667085;
+      --background: #f5f7fb;
+      --border: #e5e9f0;
+      --green: #16834a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: #172033;
+    }
+
+    a { text-decoration: none; }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 17px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-button {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 11px 17px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #071a35, #173c68);
+      color: white;
+      padding: 65px 6% 75px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 47px);
+      margin: 0 0 14px;
+    }
+
+    .hero p {
+      color: #d4deec;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .search-area {
+      max-width: 850px;
+      margin: 28px auto 0;
+      display: flex;
+      gap: 10px;
+      background: white;
+      padding: 8px;
+      border-radius: 9px;
+    }
+
+    .search-area input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 13px;
+      font-size: 15px;
+    }
+
+    .search-area button {
+      border: none;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0 24px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 42px 22px 75px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 27px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .filter-btn {
+      padding: 10px 17px;
+      border: 1px solid var(--border);
+      background: white;
+      color: #475467;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .results-count {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 23px;
+    }
+
+    .listing-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(7, 26, 53, .09);
+    }
+
+    .listing-image {
+      height: 210px;
+      background: #e9edf3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #8591a3;
+      font-size: 42px;
+    }
+
+    .listing-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .listing-content { padding: 19px; }
+
+    .listing-tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #eef2f7;
+      color: #475467;
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+
+    .tag.product {
+      background: #e8f2ff;
+      color: #1b5795;
+    }
+
+    .tag.service {
+      background: #f2eaff;
+      color: #7041a0;
+    }
+
+    .listing-content h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin: 0 0 9px;
+      line-height: 1.4;
+    }
+
+    .listing-description {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      min-height: 42px;
+      margin: 0 0 13px;
+    }
+
+    .store-name {
+      font-size: 12px;
+      color: #667085;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .view-button {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: var(--navy);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .view-button:hover { background: var(--navy-light); }
+
+    .message {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 35px 20px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+      line-height: 1.7;
+    }
+
+    .message h3 {
+      color: var(--navy);
+      margin-top: 0;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 55px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid #e4e8ef;
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 13px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 15, 31, .72);
+      z-index: 100;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 570px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 13px;
+      padding: 27px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      right: 17px;
+      top: 13px;
+      background: none;
+      border: none;
+      font-size: 27px;
+      cursor: pointer;
+      color: #667085;
+    }
+
+    .modal-content h2 {
+      color: var(--navy);
+      margin: 0 35px 15px 0;
+    }
+
+    .modal-content p {
+      color: #667085;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .modal-price {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 17px 0;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #d4deec;
+      text-align: center;
+      padding: 28px 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 580px) {
+      header { padding: 16px 5%; }
+      .nav-links { gap: 13px; }
+      .hero { padding: 48px 5%; }
+      .search-area { flex-direction: column; }
+      .search-area button { padding: 13px; }
+      main { padding: 32px 15px 55px; }
+      .listing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">Nex<span>Li</span></a>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="login.html">Sign In</a>
+    <a href="account.html" class="nav-button">Join NexLi</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Discover. Compare. Negotiate.</h1>
+  <p>Explore products and services from independent sellers and service providers on NexLi.</p>
+
+  <div class="search-area">
+    <input id="searchInput" type="search" placeholder="Search products, services or categories...">
+    <button id="searchButton">Search</button>
+  </div>
+</section>
+
+<main>
+  <div class="section-heading">
+    <div>
+      <h2>Explore the Marketplace</h2>
+      <p>Discover what sellers are offering on NexLi.</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All Listings</button>
+    <button class="filter-btn" data-filter="product">Products</button>
+    <button class="filter-btn" data-filter="service">Services</button>
+  </div>
+
+  <div class="results-count" id="resultsCount">Loading listings...</div>
+
+  <div class="listing-grid" id="listingGrid">
+    <div class="loading">
+      <div class="spinner"></div>
+      Loading marketplace...
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="listingModal">
+  <div class="modal-content">
+    <button class="close-modal" id="closeModal">&times;</button>
+    <div id="modalDetails"></div>
+  </div>
+</div>
+
+<footer>
+  <p>© <span id="year"></span> NexLi Marketplace. All rights reserved.</p>
+  <p>Discover more. Connect directly. Trade smarter.</p>
+</footer>
+
+<script>
+  const client = window.supabaseClient;
+
+  const grid = document.getElementById("listingGrid");
+  const count = document.getElementById("resultsCount");
+  const searchInput = document.getElementById("searchInput");
+  const modal = document.getElementById("listingModal");
+  const modalDetails = document.getElementById("modalDetails");
+
+  let allListings = [];
+  let currentFilter = "all";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function formatPrice(price, currency) {
+    const amount = Number(price);
+    if (!Number.isFinite(amount)) return "Price unavailable";
+
+    try {
+      return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: currency || "NGN",
+        maximumFractionDigits: 2
+      }).format(amount);
+    } catch {
+      return (currency || "NGN") + " " + amount.toLocaleString();
+    }
+  }
+
+  function validImageURL(url) {
+    if (!url) return false;
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      return false;
+    }
+  }
+
+  function getStoreName(listing) {
+    if (Array.isArray(listing.stores)) {
+      return listing.stores[0]?.business_name || "NexLi Seller";
+    }
+
+    return listing.stores?.business_name || "NexLi Seller";
+  }
+
+  function renderListings() {
+    const search = searchInput.value.trim().toLowerCase();
+
+    const filtered = allListings.filter(listing => {
+      const matchesType =
+        currentFilter === "all" || listing.type === currentFilter;
+
+      const storeName = getStoreName(listing);
+
+      const searchableText = [
+        listing.title,
+        listing.description,
+        listing.category,
+        listing.type,
+        storeName
+      ].join(" ").toLowerCase();
+
+      return matchesType && searchableText.includes(search);
+    });
+
+    count.textContent =
+      filtered.length + (filtered.length === 1 ? " listing found" : " listings found");
+
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="message">
+          <h3>No listings found</h3>
+          <p>Try another search term or choose a different category.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(listing => {
+      const image = validImageURL(listing.image_url)
+        ? `<img src="${escapeHTML(listing.image_url)}" alt="${escapeHTML(listing.title)}" loading="lazy">`
+        : "🛍️";
+
+      const type = listing.type === "service" ? "service" : "product";
+
+      return `
+        <article class="listing-card">
+          <div class="listing-image">${image}</div>
+
+          <div class="listing-content">
+            <div class="listing-tags">
+              <span class="tag ${type}">${escapeHTML(type)}</span>
+              <span class="tag">${escapeHTML(listing.category || "General")}</span>
+            </div>
+
+            <h3>${escapeHTML(listing.title)}</h3>
+
+            <p class="listing-description">
+              ${escapeHTML(listing.description || "Contact the seller for more information.")}
+            </p>
+
+            <div class="store-name">
+              Store: ${escapeHTML(getStoreName(listing))}
+            </div>
+
+            <div class="price">
+              ${escapeHTML(formatPrice(listing.price, listing.currency))}
+            </div>
+
+            <button class="view-button" data-listing-id="${escapeHTML(listing.id)}">
+              View Details
+            </button>
+          </div>
+        </article>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-listing-id]").forEach(button => {
+      button.addEventListener("click", () => {
+        openListing(button.dataset.listingId);
+      });
+    });
+  }
+
+  function openListing(id) {
+    const listing = allListings.find(item => String(item.id) === String(id));
+    if (!listing) return;
+
+    const image = validImageURL(listing.image_url)
+      ? `<img src="${escapeHTML(listing.image_url)}" alt="${escapeHTML(listing.title)}" style="width:100%;max-height:230px;object-fit:cover;border-radius:9px;margin-bottom:17px;">`
+      : "";
+
+    modalDetails.innerHTML = `
+      ${image}
+      <h2>${escapeHTML(listing.title)}</h2>
+
+      <div class="listing-tags">
+        <span class="tag ${listing.type === "service" ? "service" : "product"}">
+          ${escapeHTML(listing.type)}
+        </span>
+        <span class="tag">${escapeHTML(listing.category || "General")}</span>
+      </div>
+
+      <div class="modal-price">
+        ${escapeHTML(formatPrice(listing.price, listing.currency))}
+      </div>
+
+      <p>${escapeHTML(listing.description || "No additional description provided.")}</p>
+
+      <p><strong>Seller / Store:</strong> ${escapeHTML(getStoreName(listing))}</p>
+
+      <p><strong>Listing type:</strong> ${escapeHTML(listing.type)}</p>
+
+      <p>Interested in this listing? Sign in to NexLi to continue towards contacting the seller and making an offer.</p>
+
+      <a href="login.html" class="view-button" style="text-decoration:none;">
+        Sign In to Continue
+      </a>
+    `;
+
+    modal.classList.add("show");
+  }
+
+  async function loadListings() {
+    if (!client) {
+      grid.innerHTML = `
+        <div class="message">
+          <h3>Connection problem</h3>
+          <p>NexLi could not initialise its database connection. Please refresh the page.</p>
+        </div>`;
+      count.textContent = "Unable to load listings";
+      return;
+    }
+
+    const { data, error } = await client
+      .from("listings")
+      .select(`
+        id,
+        title,
+        description,
+        category,
+        type,
+        price,
+        currency,
+        image_url,
+        created_at,
+        stores (
+          business_name
+        )
+      `)
+      .eq("active", true)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Marketplace loading error:", error);
+      grid.innerHTML = `
+        <div class="message">
+          <h3>We couldn't load the marketplace</h3>
+          <p>${escapeHTML(error.message)}</p>
+          <p>Please refresh the page or try again later.</p>
+        </div>`;
+      count.textContent = "Unable to load listings";
+      return;
+    }
+
+    allListings = data || [];
+    renderListings();
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      currentFilter = button.dataset.filter;
+      renderListings();
+    });
+  });
+
+  searchInput.addEventListener("input", renderListings);
+
+  document.getElementById("searchButton").addEventListener("click", renderListings);
+
+  document.getElementById("closeModal").addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.classList.remove("show");
+  });
+
+  loadListings();
+</script>
+
+</body>
+</html>
