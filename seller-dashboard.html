@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Dashboard | NexLi</title>
+<style>
+:root{--navy:#071629;--navy2:#102744;--gold:#e5b94f;--bg:#f4f6f9;--white:#fff;--muted:#748196;--line:#e5e9ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--navy)}
+header{height:70px;background:var(--navy);color:white;padding:0 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:26px;font-weight:800;color:white;text-decoration:none}.logo span{color:var(--gold)}
+.header-right{display:flex;align-items:center;gap:18px;font-size:13px}
+.header-right a{color:white;text-decoration:none}
+.avatar{width:35px;height:35px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 70px)}
+aside{background:white;border-right:1px solid var(--line);padding:27px 17px}
+.profile{padding:5px 10px 25px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.profile strong{display:block;margin-top:12px}.profile small{color:var(--muted)}
+.menu-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;padding:10px}
+nav a{display:block;padding:13px 12px;border-radius:8px;text-decoration:none;color:#526176;font-size:13px;margin:4px 0}
+nav a.active,nav a:hover{background:#fff7e5;color:#8a6518;font-weight:700}
+main{padding:32px 4%;max-width:1450px;width:100%;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+h1{font-size:26px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.6}
+.primary{background:var(--gold);color:var(--navy);border:0;padding:12px 17px;border-radius:8px;font-weight:700;text-decoration:none;font-size:13px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:25px}
+.stat,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:19px}
+.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:10px}
+.section-title{font-size:17px;margin:28px 0 14px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.quick a{display:block;background:white;border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--navy)}
+.quick a:hover{border-color:var(--gold)}
+.quick .emoji{font-size:25px}.quick strong{display:block;margin:12px 0 6px}.quick small{color:var(--muted);line-height:1.5}
+.notice{background:#fff7e5;border:1px solid #f0d99d;padding:15px;border-radius:10px;font-size:13px;line-height:1.6;color:#70521b;margin-bottom:22px}
+.empty{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px;line-height:1.7}
+.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:520px;text-align:left}
+th,td{padding:15px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-size:11px;text-transform:uppercase}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 15px}.profile,.menu-label{display:none}nav{display:flex;overflow:auto;gap:5px}nav a{white-space:nowrap}.quick{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){main{padding:23px 15px}.welcome{align-items:flex-start;flex-direction:column}.stats,.quick{grid-template-columns:1fr 1fr}.stat{padding:15px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Nex<span>Li</span></a>
+  <div class="header-right">
+    <a href="index.html">Marketplace</a>
+    <span>Seller account</span>
+    <div class="avatar">S</div>
+  </div>
+</header>
+
+<div class="layout">
+<aside>
+  <div class="profile">
+    <div class="avatar">S</div>
+    <strong>Seller account</strong>
+    <small>Manage your business on NexLi</small>
+  </div>
+  <div class="menu-label">SELLER MENU</div>
+  <nav>
+    <a class="active" href="seller-dashboard.html">▦ Overview</a>
+    <a href="#listings">▤ My listings</a>
+    <a href="#offers">◇ Customer offers</a>
+    <a href="#store">🏪 My storefront</a>
+    <a href="#negotiation">🤝 Negotiation settings</a>
+    <a href="#settings">⚙ Account settings</a>
+    <a href="index.html">⌕ View marketplace</a>
+  </nav>
+</aside>
+
+<main>
+  <div class="welcome">
+    <div>
+      <h1>Seller dashboard</h1>
+      <div class="sub">Manage your business, products, services and customer relationships.</div>
+    </div>
+    <button class="primary" onclick="showMessage('Product and service publishing will be activated after database integration.')">+ Add a listing</button>
+  </div>
+
+  <div class="notice">
+    <strong>Welcome to NexLi seller centre!</strong><br>
+    Your seller dashboard interface is ready. Store publishing, customer enquiries and sales management will become active when secure accounts and the marketplace database are connected.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Active listings</small><strong>0</strong></div>
+    <div class="stat"><small>Customer enquiries</small><strong>0</strong></div>
+    <div class="stat"><small>Pending offers</small><strong>0</strong></div>
+    <div class="stat"><small>Completed deals</small><strong>0</strong></div>
+  </div>
+
+  <h2 class="section-title">Manage your business</h2>
+  <div class="quick">
+    <a href="#listings"><div class="emoji">📦</div><strong>Products & services</strong><small>Create and manage your marketplace listings.</small></a>
+    <a href="#offers"><div class="emoji">🤝</div><strong>Customer offers</strong><small>Review customer proposals and deal requests.</small></a>
+    <a href="#store"><div class="emoji">🏪</div><strong>Your storefront</strong><small>Build your business profile and brand presence.</small></a>
+  </div>
+
+  <h2 class="section-title" id="listings">Your listings</h2>
+  <div class="card empty">
+    <div style="font-size:30px">📦</div>
+    <strong>You haven't published any listings yet.</strong><br>
+    Your products and services will appear here once you create them.
+    <br><br>
+    <button class="primary" onclick="showMessage('Listing creation will be activated when the database is connected.')">Create your first listing</button>
+  </div>
+
+  <h2 class="section-title" id="offers">Customer offers and enquiries</h2>
+  <div class="table-wrap">
+    <div class="empty">
+      <div style="font-size:30px">📨</div>
+      <strong>No customer offers yet.</strong><br>
+      Customer enquiries, price proposals and deal requests will appear here.
+    </div>
+  </div>
+
+  <h2 class="section-title" id="store">Your storefront</h2>
+  <div class="card">
+    <strong>Business profile</strong>
+    <p class="sub">Your storefront name, logo, description, contact details and business category will be displayed to customers here.</p>
+    <button class="primary" onclick="showMessage('Storefront editing will be enabled after account and database integration.')">Set up storefront</button>
+  </div>
+
+  <h2 class="section-title" id="negotiation">Negotiation settings</h2>
+  <div class="card">
+    <strong>Configure your bargaining rules</strong>
+    <p class="sub">For each listing, you will be able to define an asking price, minimum acceptable price and negotiation conditions.</p>
+    <p class="sub">NexLi's negotiation assistant will never be permitted to agree below your minimum price or outside your approved terms.</p>
+    <button class="primary" onclick="showMessage('Negotiation controls will be connected to the secure listing database.')">Configure negotiation rules</button>
+  </div>
+
+  <h2 class="section-title" id="settings">Account settings</h2>
+  <div class="card">
+    <strong>Seller account settings</strong>
+    <p class="sub">Manage your business information, account security and contact preferences here.</p>
+    <p class="sub">Editing and account management will be enabled when authentication is connected.</p>
+  </div>
+</main>
+</div>
+
+<footer>© 2026 NexLi Marketplace. Built for better buying and selling.</footer>
+
+<script>
+function showMessage(message){
+  alert(message);
+}
+</script>
+</body>
+</html>
