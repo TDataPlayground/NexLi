@@ -2,499 +2,1016 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Your NexLi seller dashboard. Manage your store, listings and customer offers.">
-  <title>Seller Dashboard | NexLi</title>
-  <style>
-    :root {
-      --navy: #081629;
-      --navy-light: #112642;
-      --gold: #d9ad43;
-      --gold-light: #fff5dc;
-      --white: #ffffff;
-      --background: #f4f6f9;
-      --text: #172438;
-      --muted: #738096;
-      --border: #e5e9ef;
-      --green: #16834b;
-      --shadow: 0 5px 20px rgba(15, 35, 60, .06);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Manage your NexLi store, listings and customer offers.">
+<title>Seller Dashboard | NexLi</title>
 
-    * { box-sizing: border-box; }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: Inter, Arial, sans-serif;
-    }
+<style>
+:root {
+  --navy: #081629;
+  --navy-light: #112642;
+  --gold: #d9ad43;
+  --gold-light: #fff6e2;
+  --white: #ffffff;
+  --background: #f4f6f9;
+  --text: #172438;
+  --muted: #778398;
+  --border: #e7ebf0;
+  --green: #16834b;
+  --red: #bd4545;
+  --shadow: 0 5px 22px rgba(15,35,60,.055);
+}
 
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; }
+* { box-sizing: border-box; }
 
-    .topbar {
-      height: 72px;
-      background: var(--navy);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5%;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "DM Sans", Arial, sans-serif;
+}
 
-    .logo {
-      font-size: 29px;
-      font-weight: 900;
-      letter-spacing: -1.5px;
-    }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
 
-    .logo span { color: var(--gold); }
+.topbar {
+  height: 72px;
+  padding: 0 5%;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
 
-    .top-actions { display: flex; align-items: center; gap: 22px; }
-    .market-link { color: #e3e9f2; font-size: 14px; }
+.logo {
+  font-family: Manrope, sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
 
-    .logout {
-      border: 1px solid rgba(255,255,255,.35);
-      background: transparent;
-      color: white;
-      padding: 10px 17px;
-      border-radius: 7px;
-      font-weight: 700;
-    }
+.logo span { color: var(--gold); }
 
-    .logout:hover { background: white; color: var(--navy); }
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
 
-    .layout {
-      max-width: 1440px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 250px minmax(0, 1fr);
-      min-height: calc(100vh - 72px);
-    }
+.market-link {
+  color: #e3e9f2;
+  font-size: 14px;
+}
 
-    .sidebar {
-      background: white;
-      border-right: 1px solid var(--border);
-      padding: 28px 18px;
-    }
+.logout {
+  border: 1px solid rgba(255,255,255,.35);
+  background: transparent;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 7px;
+  font-weight: 700;
+}
 
-    .profile-mini {
-      padding: 8px 10px 25px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
+.logout:hover { background: white; color: var(--navy); }
 
-    .avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--gold-light);
-      color: #8a6518;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
+.layout {
+  max-width: 1500px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 250px minmax(0,1fr);
+  min-height: calc(100vh - 72px);
+}
 
-    .profile-mini strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 5px;
-      overflow-wrap: anywhere;
-    }
+.sidebar {
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+}
 
-    .profile-mini small {
-      color: var(--muted);
-      font-size: 12px;
-      overflow-wrap: anywhere;
-    }
+.profile-mini {
+  padding: 8px 10px 25px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
 
-    .nav-label {
-      color: #98a2b3;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      padding: 0 11px;
-      margin: 23px 0 10px;
-    }
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  color: #8a6518;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
 
-    .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 8px;
-      margin: 4px 0;
-      font-size: 14px;
-      color: #56647a;
-      transition: .2s;
-    }
+.profile-mini strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
 
-    .nav-link:hover, .nav-link.active {
-      background: var(--gold-light);
-      color: #76550e;
-      font-weight: 700;
-    }
+.profile-mini small {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
 
-    .nav-icon { width: 20px; text-align: center; font-size: 17px; }
+.nav-label {
+  color: #98a2b3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 0 11px;
+  margin: 23px 0 10px;
+}
 
-    main { padding: 36px 4%; min-width: 0; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 4px 0;
+  font-size: 13px;
+  color: #56647a;
+  transition: .2s;
+}
 
-    .welcome {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      margin-bottom: 30px;
-    }
+.nav-link:hover,
+.nav-link.active {
+  background: var(--gold-light);
+  color: #76550e;
+  font-weight: 700;
+}
 
-    .welcome h1 {
-      font-size: clamp(25px, 3vw, 32px);
-      margin: 0 0 8px;
-      letter-spacing: -.8px;
-    }
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
 
-    .welcome p { margin: 0; color: var(--muted); line-height: 1.5; }
+main {
+  padding: 36px 4%;
+  min-width: 0;
+}
 
-    .gold-button {
-      display: inline-block;
-      background: var(--gold);
-      color: #152033;
-      border: 0;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+}
 
-    .gold-button:hover { background: #e7bd59; }
+.welcome h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(25px,3vw,32px);
+  margin: 0 0 8px;
+  letter-spacing: -.8px;
+}
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 17px;
-      margin-bottom: 27px;
-    }
+.welcome p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
 
-    .stat-card, .panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
+.gold-button {
+  display: inline-block;
+  background: var(--gold);
+  color: #152033;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-size: 13px;
+}
 
-    .stat-card { padding: 21px; }
+.gold-button:hover { background: #e7bd59; }
 
-    .stat-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 13px;
-      gap: 8px;
-    }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
 
-    .stat-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      background: var(--gold-light);
-      font-size: 17px;
-    }
+.stat-card,
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
 
-    .stat-number { display: block; font-size: 29px; font-weight: 800; margin-top: 13px; }
-    .stat-note { color: var(--muted); font-size: 11px; margin-top: 5px; }
+.stat-card { padding: 20px; }
 
-    .content-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(260px, .9fr);
-      gap: 20px;
-    }
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 8px;
+}
 
-    .panel { padding: 23px; margin-bottom: 20px; }
+.stat-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--gold-light);
+  font-size: 16px;
+}
 
-    .panel-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+.stat-number {
+  display: block;
+  font-size: 29px;
+  font-weight: 800;
+  margin-top: 13px;
+}
 
-    .panel-heading h2 { font-size: 17px; margin: 0; }
+.stat-note {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
 
-    .panel-heading a { color: #9a7214; font-size: 12px; font-weight: 800; }
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(260px,.9fr);
+  gap: 20px;
+}
 
-    .empty-state {
-      text-align: center;
-      padding: 28px 15px;
-      border: 1px dashed #dce2e9;
-      border-radius: 9px;
-    }
+.panel {
+  padding: 22px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
 
-    .empty-icon { font-size: 31px; margin-bottom: 10px; }
-    .empty-state strong { display: block; font-size: 14px; margin-bottom: 7px; }
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
 
-    .empty-state p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-      margin: 0 auto 15px;
-      max-width: 360px;
-    }
+.panel-heading h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  margin: 0;
+}
 
-    .outline-button {
-      display: inline-block;
-      border: 1px solid #d9b65f;
-      color: #805f16;
-      background: white;
-      padding: 9px 13px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 800;
-    }
+.panel-heading a {
+  color: #9a7214;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
 
-    .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.listing-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
 
-    .quick-link {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 15px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .2s;
-    }
+.listing-item:last-child { border-bottom: 0; }
 
-    .quick-link:hover { border-color: var(--gold); background: #fffaf0; }
-    .quick-link span { display: block; font-size: 21px; margin-bottom: 8px; }
+.listing-info { min-width: 0; }
 
-    .account-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
+.listing-info strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
 
-    .account-row:last-child { border-bottom: 0; }
-    .account-row span:first-child { color: var(--muted); }
-    .account-row span:last-child { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.listing-meta {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
 
-    .role-tag {
-      display: inline-block;
-      background: #edf7f1;
-      color: var(--green);
-      padding: 5px 9px;
-      border-radius: 20px;
-      text-transform: capitalize;
-      font-size: 11px;
-    }
+.listing-price {
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+  text-align: right;
+}
 
-    .notice {
-      background: #fffaf0;
-      border: 1px solid #f0dfb4;
-      border-radius: 9px;
-      padding: 14px;
-      color: #745516;
-      font-size: 12px;
-      line-height: 1.6;
-    }
+.status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: capitalize;
+  margin-top: 6px;
+}
 
-    footer { color: var(--muted); text-align: center; font-size: 12px; padding: 25px 10px; }
+.status.active {
+  background: #eaf7ef;
+  color: var(--green);
+}
 
-    @media(max-width: 1050px) {
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .content-grid { grid-template-columns: 1fr; }
-    }
+.status.inactive {
+  background: #f1f2f4;
+  color: #657184;
+}
 
-    @media(max-width: 720px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar {
-        padding: 12px;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .profile-mini { display: none; }
-      .nav-label { display: none; }
-      .sidebar nav { display: flex; overflow-x: auto; gap: 5px; }
-      .nav-link { white-space: nowrap; margin: 0; padding: 10px; }
-      main { padding: 26px 16px; }
-      .topbar { padding: 0 17px; }
-      .top-actions { gap: 10px; }
-      .market-link { display: none; }
-    }
+.empty-state {
+  text-align: center;
+  padding: 28px 15px;
+  border: 1px dashed #dce2e9;
+  border-radius: 9px;
+}
 
-    @media(max-width: 480px) {
-      .stats { gap: 10px; }
-      .stat-card { padding: 15px; }
-      .stat-number { font-size: 24px; }
-      .welcome { flex-direction: column; }
-      .quick-links { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
+.empty-icon { font-size: 30px; margin-bottom: 10px; }
+
+.empty-state strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 auto 15px;
+  max-width: 360px;
+}
+
+.outline-button {
+  display: inline-block;
+  border: 1px solid #d9b65f;
+  color: #805f16;
+  background: white;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.quick-link {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 15px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.quick-link:hover {
+  border-color: var(--gold);
+  background: #fffaf0;
+}
+
+.quick-link span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.account-row:last-child { border-bottom: 0; }
+
+.account-row span:first-child { color: var(--muted); }
+
+.account-row span:last-child {
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.role-tag {
+  display: inline-block;
+  background: #edf7f1;
+  color: var(--green);
+  padding: 5px 9px;
+  border-radius: 20px;
+  text-transform: capitalize;
+  font-size: 10px;
+}
+
+.notice {
+  background: #fffaf0;
+  border: 1px solid #f0dfb4;
+  border-radius: 9px;
+  padding: 14px;
+  color: #745516;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.store-name {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.store-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.message {
+  display: none;
+  padding: 13px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.message.error {
+  display: block;
+  background: #fff0f0;
+  border: 1px solid #f1caca;
+  color: #a52d2d;
+}
+
+.message.success {
+  display: block;
+  background: #edf8f1;
+  border: 1px solid #c7e8d2;
+  color: #176a3b;
+}
+
+.loading {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+footer {
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  padding: 25px 10px;
+}
+
+@media(max-width:1100px) {
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .content-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:720px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar {
+    padding: 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .profile-mini { display: none; }
+  .nav-label { display: none; }
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+  .nav-link {
+    white-space: nowrap;
+    margin: 0;
+    padding: 10px;
+  }
+  main { padding: 25px 16px; }
+  .topbar { padding: 0 17px; }
+  .top-actions { gap: 10px; }
+  .market-link { display: none; }
+}
+
+@media(max-width:480px) {
+  .stats { gap: 10px; }
+  .stat-card { padding: 14px; }
+  .stat-number { font-size: 24px; }
+  .welcome { flex-direction: column; }
+  .quick-links { grid-template-columns: 1fr 1fr; }
+  .listing-item { gap: 8px; }
+}
+</style>
 </head>
 
 <body>
-  <header class="topbar">
-    <a class="logo" href="index.html">Nex<span>Li</span></a>
-    <div class="top-actions">
-      <a class="market-link" href="index.html">View marketplace</a>
-      <button class="logout" type="button" data-nexli-logout>Sign Out</button>
-    </div>
-  </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="profile-mini">
-        <div class="avatar">N</div>
-        <strong data-nexli-name>Loading account...</strong>
-        <small data-nexli-email>Loading email...</small>
-      </div>
-
-      <nav>
-        <div class="nav-label">SELLER MENU</div>
-        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
-        <a class="nav-link" href="seller-listings.html"><span class="nav-icon">▤</span> My Listings</a>
-        <a class="nav-link" href="#offers"><span class="nav-icon">◇</span> Customer Offers</a>
-        <a class="nav-link" href="#store"><span class="nav-icon">▣</span> My Store</a>
-        <a class="nav-link" href="#negotiation"><span class="nav-icon">🤝</span> Negotiation Settings</a>
-        <a class="nav-link" href="#account"><span class="nav-icon">⚙</span> Account Settings</a>
-      </nav>
-    </aside>
-
-    <main id="overview">
-      <section class="welcome">
-        <div>
-          <h1>Welcome, <span data-nexli-name>NexLi Seller</span>!</h1>
-          <p>Manage your storefront, products, services and customer negotiations.</p>
-        </div>
-        <a class="gold-button" href="seller-listings.html">Manage Listings →</a>
-      </section>
-
-      <section class="stats">
-        <article class="stat-card">
-          <div class="stat-top"><span>Active Listings</span><span class="stat-icon">▤</span></div>
-          <strong class="stat-number">0</strong>
-          <div class="stat-note">Your published products and services</div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>Pending Offers</span><span class="stat-icon">◇</span></div>
-          <strong class="stat-number">0</strong>
-          <div class="stat-note">Customer offers awaiting your response</div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>Completed Deals</span><span class="stat-icon">✓</span></div>
-          <strong class="stat-number">0</strong>
-          <div class="stat-note">Successfully completed transactions</div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>Store Visits</span><span class="stat-icon">◉</span></div>
-          <strong class="stat-number">0</strong>
-          <div class="stat-note">Store analytics will appear here</div>
-        </article>
-      </section>
-
-      <div class="content-grid">
-        <div>
-          <section class="panel" id="listings">
-            <div class="panel-heading">
-              <h2>My Products & Services</h2>
-              <a href="#listings">VIEW ALL</a>
-            </div>
-            <div class="empty-state">
-              <div class="empty-icon">📦</div>
-              <strong>You haven't published any listings yet</strong>
-              <p>Your products and services will appear here once you start adding listings to your NexLi store.</p>
-              <a class="outline-button" href="#store">Set Up Your Store</a>
-            </div>
-          </section>
-
-          <section class="panel" id="offers">
-            <div class="panel-heading">
-              <h2>Customer Offers & Negotiations</h2>
-              <a href="#offers">VIEW ALL</a>
-            </div>
-            <div class="empty-state">
-              <div class="empty-icon">🤝</div>
-              <strong>No customer offers yet</strong>
-              <p>When customers make offers on your listings, you will be able to review and respond to them here.</p>
-            </div>
-          </section>
-
-          <section class="panel" id="store">
-            <div class="panel-heading"><h2>My Storefront</h2></div>
-            <div class="empty-state">
-              <div class="empty-icon">🏪</div>
-              <strong>Your store is being prepared</strong>
-              <p>Your store details were collected during registration. Storefront editing, branding and public store pages will be connected next.</p>
-            </div>
-          </section>
-
-          <section class="panel" id="negotiation">
-            <div class="panel-heading"><h2>Negotiation Settings</h2></div>
-            <div class="notice">
-              You will be able to set asking prices, minimum acceptable prices and negotiation instructions for each listing. NexLi's negotiation assistant will be designed to respect your limits and request your approval before a deal is confirmed.
-            </div>
-          </section>
-        </div>
-
-        <div>
-          <section class="panel">
-            <div class="panel-heading"><h2>Quick Actions</h2></div>
-            <div class="quick-links">
-              <a class="quick-link" href="seller-listings.html"><span>➕</span>Add Listing</a>
-              <a class="quick-link" href="#store"><span>🏪</span>My Store</a>
-              <a class="quick-link" href="#offers"><span>🤝</span>Review Offers</a>
-              <a class="quick-link" href="#negotiation"><span>⚙️</span>Set Rules</a>
-            </div>
-          </section>
-
-          <section class="panel" id="account">
-            <div class="panel-heading"><h2>My Account</h2></div>
-            <div class="account-row">
-              <span>Full name</span>
-              <span data-nexli-name>Loading...</span>
-            </div>
-            <div class="account-row">
-              <span>Email address</span>
-              <span data-nexli-email>Loading...</span>
-            </div>
-            <div class="account-row">
-              <span>Account type</span>
-              <span class="role-tag" data-nexli-role>Seller</span>
-            </div>
-            <div class="account-row">
-              <span>Account status</span>
-              <span>Active session</span>
-            </div>
-            <p style="font-size:12px;color:var(--muted);line-height:1.6;margin:16px 0 0;">
-              Your account information is retrieved from your NexLi profile. Additional profile editing options will be added in a future update.
-            </p>
-          </section>
-
-          <section class="panel">
-            <div class="panel-heading"><h2>Seller Support</h2></div>
-            <p style="font-size:13px;color:var(--muted);line-height:1.7;margin:0;">
-              Tools for managing your business, resolving customer issues and monitoring your store will be introduced as NexLi's seller platform develops.
-            </p>
-          </section>
-        </div>
-      </div>
-
-      <footer>© 2026 NexLi Marketplace. All rights reserved.</footer>
-    </main>
+<header class="topbar">
+  <a class="logo" href="index.html">Nex<span>Li</span></a>
+  <div class="top-actions">
+    <a class="market-link" href="marketplace.html">View marketplace</a>
+    <button class="logout" id="logoutButton" type="button">Sign Out</button>
   </div>
+</header>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/supabase.js"></script>
-  <script src="assets/js/dashboard.js"></script>
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <div class="profile-mini">
+      <div class="avatar" id="sidebarAvatar">N</div>
+      <strong id="sidebarName">Loading account...</strong>
+      <small id="sidebarEmail">Loading email...</small>
+    </div>
+
+    <nav>
+      <div class="nav-label">SELLER MENU</div>
+      <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
+      <a class="nav-link" href="seller-listings.html"><span class="nav-icon">▤</span>My Listings</a>
+      <a class="nav-link" href="seller-offers.html"><span class="nav-icon">◇</span>Customer Offers</a>
+      <a class="nav-link" href="#store"><span class="nav-icon">▣</span>My Store</a>
+      <a class="nav-link" href="#negotiation"><span class="nav-icon">🤝</span>Negotiation Settings</a>
+      <a class="nav-link" href="#account"><span class="nav-icon">⚙</span>Account Settings</a>
+    </nav>
+
+  </aside>
+
+  <main id="overview">
+
+    <section class="welcome">
+      <div>
+        <h1>Welcome, <span id="welcomeName">Seller</span>!</h1>
+        <p>Here's what's happening with your NexLi business.</p>
+      </div>
+      <a class="gold-button" href="seller-listings.html">Add a Listing</a>
+    </section>
+
+    <div id="dashboardMessage" class="message"></div>
+
+    <section class="stats">
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Active Listings</span>
+          <span class="stat-icon">▤</span>
+        </div>
+        <strong class="stat-number" id="activeListings">—</strong>
+        <div class="stat-note">Published products and services</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Pending Offers</span>
+          <span class="stat-icon">◇</span>
+        </div>
+        <strong class="stat-number" id="pendingOffers">—</strong>
+        <div class="stat-note">Offers awaiting your response</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Completed Deals</span>
+          <span class="stat-icon">✓</span>
+        </div>
+        <strong class="stat-number" id="completedDeals">—</strong>
+        <div class="stat-note">Offers marked as completed</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Total Listings</span>
+          <span class="stat-icon">▣</span>
+        </div>
+        <strong class="stat-number" id="totalListings">—</strong>
+        <div class="stat-note">All your published and inactive listings</div>
+      </article>
+
+    </section>
+
+    <div class="content-grid">
+
+      <div>
+
+        <section class="panel" id="listings">
+          <div class="panel-heading">
+            <h2>My Products & Services</h2>
+            <a href="seller-listings.html">MANAGE LISTINGS</a>
+          </div>
+
+          <div id="recentListings">
+            <div class="loading">Loading your listings...</div>
+          </div>
+        </section>
+
+        <section class="panel" id="offers">
+          <div class="panel-heading">
+            <h2>Customer Offers</h2>
+            <a href="seller-offers.html">OPEN OFFERS</a>
+          </div>
+
+          <div class="notice">
+            Customer offers submitted on your listings are managed in your offers inbox. Open it to review offers, accept or reject pending offers, and mark accepted deals as completed.
+          </div>
+          <div style="margin-top:15px;">
+            <a class="outline-button" href="seller-offers.html">View Customer Offers</a>
+          </div>
+        </section>
+
+        <section class="panel" id="store">
+          <div class="panel-heading">
+            <h2>My Storefront</h2>
+          </div>
+
+          <div id="storeDetails">
+            <div class="loading">Loading your store information...</div>
+          </div>
+        </section>
+
+        <section class="panel" id="negotiation">
+          <div class="panel-heading">
+            <h2>Negotiation Settings</h2>
+          </div>
+
+          <div class="notice">
+            Your listings have asking prices and minimum acceptable prices. These values are used to establish your negotiating limits. The automated negotiation assistant and additional seller-defined negotiation rules are not yet active.
+          </div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.7;margin:14px 0 0;">
+            You can manage the asking price and minimum acceptable price for each listing from the My Listings section.
+          </p>
+          <div style="margin-top:14px;">
+            <a class="outline-button" href="seller-listings.html">Manage Listing Prices</a>
+          </div>
+        </section>
+
+      </div>
+
+      <div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Quick Actions</h2>
+          </div>
+
+          <div class="quick-links">
+            <a class="quick-link" href="seller-listings.html">
+              <span>＋</span>Add Listing
+            </a>
+            <a class="quick-link" href="seller-listings.html">
+              <span>▤</span>Manage Listings
+            </a>
+            <a class="quick-link" href="seller-offers.html">
+              <span>◇</span>Review Offers
+            </a>
+            <a class="quick-link" href="#store">
+              <span>▣</span>My Store
+            </a>
+          </div>
+        </section>
+
+        <section class="panel" id="account">
+          <div class="panel-heading">
+            <h2>My Account</h2>
+          </div>
+
+          <div class="account-row">
+            <span>Full name</span>
+            <span id="accountName">Loading...</span>
+          </div>
+
+          <div class="account-row">
+            <span>Email address</span>
+            <span id="accountEmail">Loading...</span>
+          </div>
+
+          <div class="account-row">
+            <span>Account type</span>
+            <span><span class="role-tag" id="accountRole">Seller</span></span>
+          </div>
+
+          <div class="account-row">
+            <span>Phone number</span>
+            <span id="accountPhone">Not provided</span>
+          </div>
+
+          <div class="account-row">
+            <span>Country</span>
+            <span id="accountCountry">Not provided</span>
+          </div>
+
+          <div class="account-row">
+            <span>Account status</span>
+            <span style="color:var(--green);">Active</span>
+          </div>
+
+          <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:15px 0 0;">
+            Your account information is retrieved from your NexLi profile.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Store Activity</h2>
+          </div>
+
+          <p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0;">
+            Listing and offer statistics are connected to your account. Store visits, customer engagement analytics and sales reporting will be introduced when those tracking features are implemented.
+          </p>
+        </section>
+
+      </div>
+
+    </div>
+
+    <footer>© 2026 NexLi Marketplace. All rights reserved.</footer>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+
+<script>
+const client = window.supabaseClient;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function formatMoney(amount, currency = "NGN") {
+  const number = Number(amount || 0);
+
+  try {
+    return new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: currency || "NGN",
+      maximumFractionDigits: 2
+    }).format(number);
+  } catch {
+    return `${currency || "NGN"} ${number.toLocaleString()}`;
+  }
+}
+
+function formatDate(value) {
+  if (!value) return "Date unavailable";
+
+  return new Date(value).toLocaleDateString("en-NG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function showMessage(message, type = "error") {
+  const element = document.getElementById("dashboardMessage");
+  element.textContent = message;
+  element.className = `message ${type}`;
+}
+
+function showEmpty(elementId, title, description, buttonText, buttonLink) {
+  const element = document.getElementById(elementId);
+
+  element.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">📦</div>
+      <strong>${escapeHTML(title)}</strong>
+      <p>${escapeHTML(description)}</p>
+      <a class="outline-button" href="${escapeHTML(buttonLink)}">${escapeHTML(buttonText)}</a>
+    </div>
+  `;
+}
+
+async function loadDashboard() {
+  if (!client) {
+    showMessage("NexLi could not connect to its database. Please refresh the page.");
+    return;
+  }
+
+  const { data: userResult, error: userError } = await client.auth.getUser();
+
+  if (userError || !userResult.user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const user = userResult.user;
+
+  const { data: profile, error: profileError } = await client
+    .from("profiles")
+    .select("full_name,email,phone,country,role")
+    .eq("id", user.id)
+    .single();
+
+  if (profileError || !profile) {
+    showMessage("We could not load your account profile. Please sign in again.");
+    return;
+  }
+
+  if (profile.role !== "seller") {
+    window.location.href = "customer-dashboard.html";
+    return;
+  }
+
+  const fullName = profile.full_name || "NexLi Seller";
+  const email = profile.email || user.email || "Not available";
+  const initials = fullName.trim().charAt(0).toUpperCase() || "N";
+
+  document.getElementById("welcomeName").textContent = fullName.split(" ")[0];
+  document.getElementById("sidebarName").textContent = fullName;
+  document.getElementById("sidebarEmail").textContent = email;
+  document.getElementById("sidebarAvatar").textContent = initials;
+
+  document.getElementById("accountName").textContent = fullName;
+  document.getElementById("accountEmail").textContent = email;
+  document.getElementById("accountRole").textContent = profile.role;
+  document.getElementById("accountPhone").textContent = profile.phone || "Not provided";
+  document.getElementById("accountCountry").textContent = profile.country || "Not provided";
+
+  await Promise.all([
+    loadStore(user.id),
+    loadListings(user.id)
+  ]);
+}
+
+async function loadStore(userId) {
+  const { data: store, error } = await client
+    .from("stores")
+    .select("business_name,business_type,category,description")
+    .eq("owner_id", userId)
+    .maybeSingle();
+
+  const container = document.getElementById("storeDetails");
+
+  if (error) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <strong>Store information unavailable</strong>
+        <p>We couldn't retrieve your store details. Please refresh the page.</p>
+      </div>`;
+    return;
+  }
+
+  if (!store) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🏪</div>
+        <strong>No store profile found</strong>
+        <p>Your seller account does not currently have a store profile linked to it.</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="store-name">${escapeHTML(store.business_name || "My NexLi Store")}</div>
+    <div class="listing-meta">
+      ${escapeHTML(store.business_type || "Business type not specified")}
+      ${store.category ? " · " + escapeHTML(store.category) : ""}
+    </div>
+    <p class="store-description">
+      ${escapeHTML(store.description || "You haven't added a store description yet.")}
+    </p>
+  `;
+}
+
+async function loadListings(userId) {
+  const { data: listings, error } = await client
+    .from("listings")
+    .select("id,title,type,category,price,currency,active,created_at")
+    .eq("seller_id", userId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    showMessage("We couldn't load your listings. Please refresh the page.");
+    return;
+  }
+
+  const allListings = listings || [];
+  const activeListings = allListings.filter(item => item.active === true);
+
+  document.getElementById("activeListings").textContent = activeListings.length;
+  document.getElementById("totalListings").textContent = allListings.length;
+
+  renderRecentListings(allListings);
+
+  if (allListings.length === 0) {
+    document.getElementById("pendingOffers").textContent = "0";
+    document.getElementById("completedDeals").textContent = "0";
+    return;
+  }
+
+  const listingIds = allListings.map(item => item.id);
+
+  const { data: offers, error: offersError } = await client
+    .from("offers")
+    .select("listing_id,status")
+    .in("listing_id", listingIds);
+
+  if (offersError) {
+    document.getElementById("pendingOffers").textContent = "—";
+    document.getElementById("completedDeals").textContent = "—";
+    showMessage("Your listings loaded, but offer statistics could not be retrieved.");
+    return;
+  }
+
+  const allOffers = offers || [];
+
+  const pending = allOffers.filter(item => item.status === "pending").length;
+  const completed = allOffers.filter(item => item.status === "completed").length;
+
+  document.getElementById("pendingOffers").textContent = pending;
+  document.getElementById("completedDeals").textContent = completed;
+}
+
+function renderRecentListings(listings) {
+  const container = document.getElementById("recentListings");
+
+  if (!listings.length) {
+    showEmpty(
+      "recentListings",
+      "You haven't published any listings yet",
+      "Add your first product or service to start building your NexLi storefront.",
+      "Add Your First Listing",
+      "seller-listings.html"
+    );
+    return;
+  }
+
+  const recent = listings.slice(0, 5);
+
+  container.innerHTML = recent.map(item => `
+    <div class="listing-item">
+      <div class="listing-info">
+        <strong>${escapeHTML(item.title)}</strong>
+        <div class="listing-meta">
+          ${escapeHTML(item.type || "Listing")}
+          ${item.category ? " · " + escapeHTML(item.category) : ""}
+          <br>
+          Published ${formatDate(item.created_at)}
+        </div>
+        <span class="status ${item.active ? "active" : "inactive"}">
+          ${item.active ? "Active" : "Inactive"}
+        </span>
+      </div>
+
+      <div class="listing-price">
+        ${formatMoney(item.price, item.currency)}
+      </div>
+    </div>
+  `).join("") + `
+    <div style="padding-top:15px;">
+      <a class="outline-button" href="seller-listings.html">View All Listings</a>
+    </div>
+  `;
+}
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const button = document.getElementById("logoutButton");
+  button.disabled = true;
+  button.textContent = "Signing out...";
+
+  const { error } = await client.auth.signOut();
+
+  if (error) {
+    showMessage("We couldn't sign you out. Please try again.");
+    button.disabled = false;
+    button.textContent = "Sign Out";
+    return;
+  }
+
+  window.location.href = "login.html";
+});
+
+loadDashboard();
+</script>
+
 </body>
 </html>
