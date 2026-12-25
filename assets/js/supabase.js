@@ -1,7 +1,7 @@
 
 // NexLi - Supabase connection
 
-const SUPABASE_URL = "https://supabase.com/dashboard/project/sizkrezvikliruhptcqp";
+const SUPABASE_URL = "https://sizkrezvikliruhptcqp.supabase.co";
 const SUPABASE_PUBLIC_KEY = "sb_publishable_x2aeKAWcxZSh52UADAqAXQ_1AeWw0FT";
 
 if (
