@@ -5,29 +5,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>NexLi | Discover. Connect. Negotiate.</title>
+  <title>NexLi — A Smarter Way to Buy and Sell</title>
+  <meta name="description" content="Discover products and services, connect with sellers and negotiate better deals on NexLi.">
+  <meta name="theme-color" content="#081a32">
 
-  <meta name="description" content="Discover products and services, connect with independent sellers and negotiate better deals on NexLi.">
-  <meta name="theme-color" content="#071a35">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --navy: #071a35;
-      --navy-light: #102b50;
-      --navy-soft: #183d68;
-      --gold: #d9a928;
-      --gold-light: #f0ca68;
+      --navy: #081a32;
+      --navy-2: #102a4a;
+      --navy-3: #173a61;
+      --gold: #d8ad45;
+      --gold-light: #f0d58f;
       --white: #ffffff;
-      --background: #f6f8fb;
-      --text: #172033;
-      --muted: #667085;
-      --border: #e5e9f0;
+      --bg: #f7f8fa;
+      --text: #172338;
+      --muted: #718096;
+      --border: #e8ebf0;
+      --green: #16794b;
+      --shadow: 0 15px 40px rgba(8,26,50,.08);
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -35,96 +40,101 @@
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "DM Sans", sans-serif;
       color: var(--text);
-      background: var(--white);
+      background: white;
       line-height: 1.6;
     }
 
     a {
       text-decoration: none;
+      color: inherit;
     }
 
-    button,
-    input {
+    button, input {
       font: inherit;
     }
 
     .container {
-      width: 90%;
-      max-width: 1200px;
+      width: min(1180px, 90%);
       margin: auto;
     }
 
-    /* NAVIGATION */
+    /* HEADER */
 
-    header {
-      background: var(--navy);
-      color: white;
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 3px 15px rgba(0,0,0,.12);
+      background: rgba(8,26,50,.98);
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
 
-    .navbar {
+    .header-inner {
       min-height: 78px;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 25px;
+      gap: 30px;
     }
 
     .logo {
       color: white;
+      font-family: "Manrope", sans-serif;
       font-size: 30px;
-      font-weight: 900;
-      letter-spacing: -1.5px;
+      font-weight: 800;
+      letter-spacing: -1.8px;
+      white-space: nowrap;
     }
 
     .logo span {
       color: var(--gold);
     }
 
-    .nav-links {
+    .main-nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      justify-content: center;
+      gap: 29px;
     }
 
-    .nav-links a {
-      color: #e6edf7;
-      font-size: 14px;
+    .main-nav a {
+      color: #d5deea;
+      font-size: 13px;
       font-weight: 600;
-      transition: .2s;
+      transition: color .2s;
+      white-space: nowrap;
     }
 
-    .nav-links a:hover {
+    .main-nav a:hover {
       color: var(--gold-light);
     }
 
-    .nav-actions {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 11px;
+      justify-content: flex-end;
+      gap: 12px;
     }
 
     .btn {
       display: inline-flex;
-      justify-content: center;
       align-items: center;
-      padding: 12px 19px;
+      justify-content: center;
+      min-height: 43px;
+      padding: 0 19px;
       border-radius: 6px;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: .2s;
+      transition: .2s ease;
       border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-outline {
       color: white;
-      border-color: rgba(255,255,255,.4);
+      border-color: rgba(255,255,255,.32);
       background: transparent;
     }
 
@@ -134,21 +144,30 @@
     }
 
     .btn-gold {
-      color: var(--navy);
       background: var(--gold);
+      color: var(--navy);
     }
 
     .btn-gold:hover {
       background: var(--gold-light);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-dark:hover {
+      background: var(--navy-3);
     }
 
     .menu-toggle {
       display: none;
       color: white;
+      border: 0;
       background: transparent;
-      border: none;
-      font-size: 27px;
+      font-size: 26px;
       cursor: pointer;
     }
 
@@ -156,32 +175,40 @@
 
     .hero {
       background:
-        radial-gradient(circle at 85% 25%, rgba(217,169,40,.18), transparent 27%),
-        linear-gradient(120deg, #071a35, #153b67);
-
+        radial-gradient(ellipse at 85% 30%, rgba(216,173,69,.16), transparent 32%),
+        linear-gradient(120deg, #081a32, #102c4d 65%, #173a61);
       color: white;
-      padding: 100px 0 110px;
       overflow: hidden;
+      position: relative;
     }
 
-    .hero-content {
-      max-width: 800px;
+    .hero-inner {
+      min-height: 540px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 55px;
+      padding-top: 70px;
+      padding-bottom: 90px;
     }
 
     .eyebrow {
       color: var(--gold-light);
-      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 2px;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 800;
       margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: clamp(39px, 6vw, 68px);
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(42px, 5vw, 62px);
       line-height: 1.12;
-      letter-spacing: -2px;
-      margin-bottom: 23px;
+      letter-spacing: -2.6px;
+      font-weight: 800;
+      max-width: 650px;
+      margin-bottom: 22px;
     }
 
     .hero h1 span {
@@ -189,155 +216,213 @@
     }
 
     .hero-description {
-      color: #d7e1ef;
-      font-size: 17px;
-      line-height: 1.8;
-      max-width: 640px;
-      margin-bottom: 32px;
+      color: #c7d3e2;
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 510px;
+      margin-bottom: 30px;
     }
 
-    .hero-buttons {
+    .hero-actions {
       display: flex;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 13px;
-      margin-bottom: 35px;
+      margin-bottom: 24px;
     }
 
-    .hero-buttons .btn {
-      padding: 15px 24px;
+    .hero-actions .btn {
+      min-height: 49px;
+      padding: 0 23px;
     }
 
     .hero-secondary {
       color: white;
-      border: 1px solid rgba(255,255,255,.45);
-      background: transparent;
+      border-color: rgba(255,255,255,.3);
+      background: rgba(255,255,255,.04);
     }
 
     .hero-secondary:hover {
-      background: rgba(255,255,255,.1);
+      background: rgba(255,255,255,.12);
     }
 
-    .hero-note {
-      color: #bdcadd;
-      font-size: 13px;
+    .hero-footnote {
+      color: #9eafc5;
+      font-size: 12px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 355px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+
+    .visual-caption {
+      position: absolute;
+      left: -24px;
+      bottom: 22px;
+      background: white;
+      color: var(--navy);
+      padding: 17px 20px;
+      border-radius: 9px;
+      box-shadow: var(--shadow);
+      max-width: 220px;
+    }
+
+    .visual-caption strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .visual-caption span {
+      color: var(--muted);
+      font-size: 11px;
     }
 
     /* SEARCH */
 
-    .search-section {
+    .search-wrap {
       position: relative;
-      margin-top: -38px;
       z-index: 5;
+      margin-top: -35px;
     }
 
-    .search-box {
-      max-width: 950px;
-      margin: auto;
-      padding: 12px;
+    .search-panel {
       background: white;
+      padding: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       border-radius: 10px;
-      box-shadow: 0 12px 35px rgba(7,26,53,.12);
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
+      max-width: 920px;
+      margin: auto;
     }
 
-    .search-box input {
+    .search-icon {
+      color: var(--gold);
+      font-size: 23px;
+      padding-left: 12px;
+    }
+
+    .search-panel input {
       flex: 1;
       min-width: 0;
-      padding: 14px 17px;
-      border: none;
-      outline: none;
-      font-size: 15px;
+      border: 0;
+      outline: 0;
+      padding: 13px 5px;
+      font-size: 14px;
       color: var(--text);
     }
 
-    .search-box button {
-      border: none;
+    .search-panel button {
+      min-height: 46px;
+      padding: 0 25px;
+      border: 0;
       border-radius: 6px;
       background: var(--gold);
       color: var(--navy);
-      padding: 13px 28px;
       font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
     }
 
-    .search-box button:hover {
-      background: var(--gold-light);
+    /* SECTION COMMON */
+
+    .section {
+      padding: 86px 0;
     }
 
-    /* GENERAL SECTIONS */
-
-    section.content-section {
-      padding: 85px 0;
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 38px;
     }
 
-    .section-header {
+    .section-heading.center {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 43px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .section-header .eyebrow {
-      color: #9b751b;
+    .section-kicker {
+      color: #9c761e;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-weight: 800;
+      margin-bottom: 11px;
+    }
+
+    .section-heading h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(29px, 4vw, 39px);
+      letter-spacing: -1.3px;
+      line-height: 1.25;
+      color: var(--navy);
       margin-bottom: 12px;
     }
 
-    .section-header h2 {
-      color: var(--navy);
-      font-size: clamp(27px, 4vw, 39px);
-      line-height: 1.25;
-      margin-bottom: 13px;
-    }
-
-    .section-header p {
+    .section-heading p {
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
+      line-height: 1.8;
     }
 
     /* CATEGORIES */
 
-    .categories {
-      background: var(--background);
+    .categories-section {
+      background: var(--bg);
+      padding-top: 95px;
     }
 
     .category-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 17px;
     }
 
     .category-card {
       background: white;
       border: 1px solid var(--border);
-      padding: 28px 20px;
-      border-radius: 10px;
-      text-align: center;
-      transition: .25s;
-      color: var(--navy);
+      border-radius: 9px;
+      padding: 24px 20px;
+      transition: .22s ease;
     }
 
     .category-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--gold);
-      box-shadow: 0 12px 28px rgba(7,26,53,.07);
+      box-shadow: var(--shadow);
     }
 
     .category-icon {
-      width: 59px;
-      height: 59px;
-      margin: 0 auto 17px;
-      background: #fff7e3;
-      color: #a47b16;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 14px;
-      font-size: 27px;
+      background: #fff6df;
+      font-size: 23px;
+      margin-bottom: 17px;
     }
 
     .category-card h3 {
-      font-size: 16px;
-      margin-bottom: 7px;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 5px;
     }
 
     .category-card p {
@@ -345,163 +430,112 @@
       color: var(--muted);
     }
 
-    /* FEATURED SECTION */
+    /* MARKETPLACE FEATURE */
 
-    .featured {
+    .marketplace-section {
       background: white;
     }
 
-    .featured-grid {
+    .marketplace-banner {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .featured-card {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      overflow: hidden;
-      background: white;
-      transition: .25s;
-    }
-
-    .featured-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 28px rgba(7,26,53,.09);
-    }
-
-    .featured-image {
-      height: 210px;
-      display: flex;
+      grid-template-columns: 1fr auto;
+      gap: 35px;
       align-items: center;
-      justify-content: center;
-      font-size: 55px;
-      background: linear-gradient(135deg, #e9eef5, #f9f2df);
+      padding: 48px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(115deg, #f7f8fa, #fffaf0);
     }
 
-    .featured-image.gold {
-      background: linear-gradient(135deg, #f9edcc, #f3d98f);
-    }
-
-    .featured-image.blue {
-      background: linear-gradient(135deg, #dce9f8, #b9cee8);
-    }
-
-    .featured-image.green {
-      background: linear-gradient(135deg, #dcefe5, #b9d9c8);
-    }
-
-    .featured-content {
-      padding: 21px;
-    }
-
-    .featured-content h3 {
+    .marketplace-banner h2 {
+      font-family: "Manrope", sans-serif;
       color: var(--navy);
-      font-size: 18px;
-      margin-bottom: 9px;
+      font-size: clamp(25px, 3.5vw, 35px);
+      line-height: 1.3;
+      margin-bottom: 12px;
     }
 
-    .featured-content p {
+    .marketplace-banner p {
       color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 16px;
+      font-size: 14px;
+      max-width: 600px;
+      line-height: 1.8;
     }
 
-    .featured-label {
-      display: inline-block;
-      background: #fff5dc;
-      color: #946c0c;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 20px;
-      margin-bottom: 13px;
-    }
-
-    .featured-link {
-      display: inline-block;
-      color: #956f13;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .center-button {
-      text-align: center;
-      margin-top: 37px;
+    .marketplace-banner .btn {
+      min-height: 48px;
+      padding: 0 25px;
     }
 
     /* HOW IT WORKS */
 
-    .how-it-works {
-      background: var(--background);
+    .steps-section {
+      background: var(--bg);
     }
 
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
+      gap: 20px;
     }
 
     .step-card {
-      padding: 30px;
       background: white;
       border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 30px 26px;
     }
 
     .step-number {
-      width: 45px;
-      height: 45px;
+      color: #9c761e;
+      background: #fff5dc;
+      width: 43px;
+      height: 43px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--navy);
-      color: var(--gold);
       border-radius: 50%;
-      font-weight: 900;
-      font-size: 18px;
-      margin-bottom: 19px;
+      font-weight: 800;
+      margin-bottom: 20px;
     }
 
     .step-card h3 {
       color: var(--navy);
-      font-size: 18px;
+      font-size: 17px;
       margin-bottom: 10px;
     }
 
     .step-card p {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
+      font-size: 13px;
+      line-height: 1.9;
     }
 
     /* NEGOTIATION */
 
-    .negotiation {
+    .negotiation-section {
       background: var(--navy);
       color: white;
     }
 
-    .negotiation-content {
+    .negotiation-inner {
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 60px;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
       align-items: center;
     }
 
-    .negotiation .eyebrow {
-      color: var(--gold);
-    }
-
-    .negotiation h2 {
-      font-size: clamp(29px, 4vw, 42px);
+    .negotiation-inner h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -1px;
       line-height: 1.2;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .negotiation p {
-      color: #cbd6e5;
-      font-size: 15px;
+    .negotiation-inner .description {
+      color: #bdcadd;
+      font-size: 14px;
       line-height: 1.9;
       margin-bottom: 25px;
     }
@@ -509,106 +543,102 @@
     .negotiation-panel {
       background: white;
       color: var(--navy);
-      padding: 30px;
-      border-radius: 12px;
+      border-radius: 11px;
+      padding: 29px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.15);
     }
 
     .negotiation-panel h3 {
-      font-size: 19px;
-      margin-bottom: 18px;
+      font-size: 17px;
+      margin-bottom: 17px;
     }
 
-    .negotiation-item {
+    .feature-row {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 15px;
-      padding: 14px 0;
+      gap: 12px;
       border-bottom: 1px solid var(--border);
+      padding: 14px 0;
       font-size: 13px;
+      font-weight: 600;
     }
 
-    .negotiation-item strong {
-      color: var(--navy);
+    .feature-check {
+      color: var(--green);
+      font-weight: 900;
     }
 
-    .negotiation-item span {
-      color: #16834a;
-      font-weight: 700;
-    }
-
-    .negotiation-note {
-      font-size: 12px !important;
-      color: var(--muted) !important;
-      margin: 17px 0 0 !important;
+    .panel-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.7;
     }
 
     /* SELLER CTA */
 
     .seller-section {
-      padding: 85px 0;
       background: white;
     }
 
-    .seller-box {
-      background: linear-gradient(115deg, #102b50, #071a35);
-      color: white;
-      border-radius: 14px;
-      padding: 58px;
+    .seller-banner {
+      background: linear-gradient(115deg, #102a4a, #081a32);
+      padding: 55px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 35px;
+      color: white;
     }
 
-    .seller-box h2 {
-      font-size: clamp(27px, 4vw, 39px);
-      margin-bottom: 13px;
+    .seller-banner h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(27px, 4vw, 37px);
+      line-height: 1.3;
+      margin-bottom: 12px;
     }
 
-    .seller-box p {
-      color: #d0dceb;
+    .seller-banner p {
+      color: #bdcadd;
       font-size: 14px;
       max-width: 600px;
-    }
-
-    .seller-box .btn {
-      white-space: nowrap;
-      padding: 15px 23px;
     }
 
     /* FOOTER */
 
     footer {
-      background: #041226;
+      background: #061326;
       color: white;
-      padding: 65px 0 25px;
+      padding: 60px 0 25px;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
       gap: 35px;
-      margin-bottom: 45px;
+      padding-bottom: 40px;
     }
 
     .footer-brand p {
-      color: #aebdd0;
-      font-size: 13px;
-      line-height: 1.8;
-      margin-top: 15px;
-      max-width: 290px;
+      color: #aab8ca;
+      font-size: 12px;
+      line-height: 1.9;
+      max-width: 280px;
+      margin-top: 13px;
     }
 
     .footer-column h3 {
-      font-size: 14px;
       color: var(--gold);
+      font-size: 13px;
       margin-bottom: 18px;
     }
 
     .footer-column a {
       display: block;
       color: #bdcadd;
-      font-size: 13px;
+      font-size: 12px;
       margin-bottom: 12px;
     }
 
@@ -621,118 +651,184 @@
       padding-top: 22px;
       display: flex;
       justify-content: space-between;
-      gap: 15px;
       flex-wrap: wrap;
-      color: #9eacc0;
-      font-size: 12px;
+      gap: 12px;
+      color: #899bb2;
+      font-size: 11px;
     }
 
     /* RESPONSIVE */
 
-    @media (max-width: 950px) {
-      .nav-links {
-        gap: 17px;
+    @media (max-width: 1000px) {
+      .header-inner {
+        gap: 18px;
       }
 
-      .nav-actions .btn {
-        padding: 10px 12px;
+      .main-nav {
+        gap: 16px;
+      }
+
+      .header-actions {
+        gap: 7px;
+      }
+
+      .header-actions .btn {
+        padding: 0 12px;
+      }
+
+      .hero-inner {
+        gap: 30px;
       }
 
       .category-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-
-      .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
-    @media (max-width: 760px) {
-      .navbar {
-        min-height: 70px;
+    @media (max-width: 800px) {
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        min-height: 72px;
       }
 
       .menu-toggle {
         display: block;
+        margin-left: auto;
       }
 
-      .nav-content {
+      .header-menu {
         display: none;
         position: absolute;
-        top: 70px;
+        top: 72px;
         left: 0;
         right: 0;
         background: var(--navy);
-        padding: 22px 5%;
+        padding: 22px 5% 25px;
         border-top: 1px solid rgba(255,255,255,.1);
       }
 
-      .nav-content.open {
+      .header-menu.open {
         display: block;
       }
 
-      .nav-links {
+      .main-nav {
         align-items: flex-start;
         flex-direction: column;
         gap: 18px;
         margin-bottom: 23px;
       }
 
-      .nav-actions {
-        flex-wrap: wrap;
+      .header-actions {
+        justify-content: flex-start;
+        gap: 10px;
       }
 
-      .hero {
-        padding: 75px 0 85px;
-      }
-
-      .featured-grid,
-      .steps-grid {
+      .hero-inner {
         grid-template-columns: 1fr;
+        padding-top: 65px;
+        padding-bottom: 75px;
       }
 
-      .negotiation-content {
+      .hero-content {
+        max-width: 650px;
+      }
+
+      .hero-visual {
+        min-height: 260px;
+      }
+
+      .hero-visual img {
+        height: 300px;
+      }
+
+      .visual-caption {
+        left: 15px;
+      }
+
+      .negotiation-inner {
         grid-template-columns: 1fr;
         gap: 35px;
       }
 
-      .seller-box {
-        flex-direction: column;
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .seller-banner {
         align-items: flex-start;
-        padding: 38px 25px;
+        flex-direction: column;
+        padding: 38px 28px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 500px) {
-      .category-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+    @media (max-width: 520px) {
+      .container {
+        width: 91%;
       }
 
-      .category-card {
-        padding: 22px 12px;
-      }
-
-      .search-box {
-        flex-direction: column;
-      }
-
-      .search-box button {
-        padding: 13px;
+      .logo {
+        font-size: 27px;
       }
 
       .hero h1 {
-        letter-spacing: -1px;
+        font-size: 41px;
+        letter-spacing: -1.7px;
       }
 
-      .hero-buttons {
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-actions {
         flex-direction: column;
         align-items: stretch;
       }
 
+      .search-panel {
+        flex-wrap: wrap;
+      }
+
+      .search-icon {
+        display: none;
+      }
+
+      .search-panel input {
+        flex-basis: 100%;
+        padding: 12px;
+      }
+
+      .search-panel button {
+        width: 100%;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .category-grid {
+        gap: 11px;
+      }
+
+      .category-card {
+        padding: 19px 13px;
+      }
+
+      .marketplace-banner {
+        grid-template-columns: 1fr;
+        padding: 27px 22px;
+      }
+
+      .negotiation-panel {
+        padding: 23px 18px;
+      }
+
       .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 25px 15px;
+        gap: 28px 16px;
       }
     }
   </style>
@@ -740,29 +836,28 @@
 
 <body>
 
-<!-- NAVIGATION -->
-
-<header>
-  <div class="container navbar">
+<header class="site-header">
+  <div class="container header-inner">
 
     <a href="index.html" class="logo">Nex<span>Li</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false">
       ☰
     </button>
 
-    <div class="nav-content" id="navContent">
+    <div class="header-menu" id="headerMenu">
 
-      <nav class="nav-links">
+      <nav class="main-nav">
         <a href="index.html">Home</a>
         <a href="marketplace.html">Marketplace</a>
         <a href="#categories">Categories</a>
         <a href="#how-it-works">How It Works</a>
       </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-outline" href="login.html">Sign In</a>
-        <a class="btn btn-gold" href="account.html">Join NexLi</a>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-outline">Sign In</a>
+        <a href="account.html" class="btn btn-gold">Join NexLi</a>
       </div>
 
     </div>
@@ -772,24 +867,25 @@
 <!-- HERO -->
 
 <section class="hero">
-  <div class="container">
+  <div class="container hero-inner">
 
     <div class="hero-content">
 
-      <div class="eyebrow">Welcome to NexLi</div>
+      <div class="eyebrow">Welcome to a smarter marketplace</div>
 
       <h1>
-        More Than Shopping.<br>
-        <span>A Smarter Way to Trade.</span>
+        Discover More.<br>
+        Connect Better.<br>
+        <span>Negotiate Smarter.</span>
       </h1>
 
       <p class="hero-description">
-        Discover products and services, connect with independent
-        sellers and negotiate better deals. NexLi brings buyers
-        and sellers together in a smarter marketplace.
+        Your marketplace for products, services and better deals.
+        Discover independent sellers, connect with service providers
+        and experience a more flexible way to buy and sell.
       </p>
 
-      <div class="hero-buttons">
+      <div class="hero-actions">
         <a href="marketplace.html" class="btn btn-gold">
           Explore Marketplace →
         </a>
@@ -799,184 +895,135 @@
         </a>
       </div>
 
-      <div class="hero-note">
-        One marketplace. More possibilities. Better connections.
+      <div class="hero-footnote">
+        A marketplace built around discovery, connection and negotiation.
       </div>
 
     </div>
+
+    <div class="hero-visual">
+      <img
+        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85"
+        alt="Customer shopping and making a purchase"
+      >
+
+      <div class="visual-caption">
+        <strong>A better way to trade.</strong>
+        <span>Discover possibilities on NexLi.</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- SEARCH -->
 
-<section class="search-section">
-  <div class="container">
+<div class="container search-wrap">
+  <form class="search-panel" id="homeSearch">
+    <span class="search-icon">⌕</span>
 
-    <form class="search-box" id="homeSearch">
-      <input
-        type="search"
-        id="homeSearchInput"
-        placeholder="What are you looking for today?"
-        aria-label="Search marketplace"
-      >
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="What are you looking for today?"
+      aria-label="Search products and services"
+    >
 
-      <button type="submit">Search Marketplace</button>
-    </form>
-
-  </div>
-</section>
+    <button type="submit">Search Marketplace</button>
+  </form>
+</div>
 
 <!-- CATEGORIES -->
 
-<section class="content-section categories" id="categories">
+<section class="section categories-section" id="categories">
   <div class="container">
 
-    <div class="section-header">
-      <div class="eyebrow">Explore possibilities</div>
-
-      <h2>Discover What You're Looking For</h2>
-
+    <div class="section-heading center">
+      <div class="section-kicker">Explore NexLi</div>
+      <h2>Find What You Need</h2>
       <p>
-        From everyday essentials to professional services,
-        explore a growing range of opportunities on NexLi.
+        Explore different categories of products and services
+        from sellers and professionals on NexLi.
       </p>
     </div>
 
     <div class="category-grid">
 
-      <a href="marketplace.html" class="category-card">
+      <a class="category-card" href="marketplace.html?category=Electronics">
         <div class="category-icon">📱</div>
         <h3>Electronics</h3>
-        <p>Devices, gadgets and accessories.</p>
+        <p>Devices and accessories</p>
       </a>
 
-      <a href="marketplace.html" class="category-card">
+      <a class="category-card" href="marketplace.html?category=Fashion">
         <div class="category-icon">👕</div>
         <h3>Fashion</h3>
-        <p>Clothing, footwear and lifestyle.</p>
+        <p>Clothing and lifestyle</p>
       </a>
 
-      <a href="marketplace.html" class="category-card">
+      <a class="category-card" href="marketplace.html?category=Home">
         <div class="category-icon">🏠</div>
         <h3>Home & Living</h3>
-        <p>Furniture and household essentials.</p>
+        <p>Furniture and essentials</p>
       </a>
 
-      <a href="marketplace.html" class="category-card">
-        <div class="category-icon">🛠️</div>
-        <h3>Professional Services</h3>
-        <p>Skilled professionals and experts.</p>
-      </a>
-
-      <a href="marketplace.html" class="category-card">
+      <a class="category-card" href="marketplace.html?category=Technology">
         <div class="category-icon">💻</div>
         <h3>Technology</h3>
-        <p>Digital products and IT services.</p>
+        <p>Digital and IT solutions</p>
       </a>
 
-      <a href="marketplace.html" class="category-card">
+      <a class="category-card" href="marketplace.html?category=Automotive">
         <div class="category-icon">🚗</div>
         <h3>Automotive</h3>
-        <p>Vehicle products and services.</p>
+        <p>Vehicles and related services</p>
       </a>
 
-      <a href="marketplace.html" class="category-card">
+      <a class="category-card" href="marketplace.html?category=Education">
         <div class="category-icon">🎓</div>
         <h3>Education</h3>
-        <p>Training, tutoring and learning.</p>
+        <p>Learning and training</p>
       </a>
 
-      <a href="marketplace.html" class="category-card">
-        <div class="category-icon">✨</div>
-        <h3>More Categories</h3>
-        <p>Discover even more on NexLi.</p>
+      <a class="category-card" href="marketplace.html?category=Professional">
+        <div class="category-icon">🛠️</div>
+        <h3>Professional Services</h3>
+        <p>Experts and skilled providers</p>
+      </a>
+
+      <a class="category-card" href="marketplace.html">
+        <div class="category-icon">✦</div>
+        <h3>Explore Everything</h3>
+        <p>Browse all available listings</p>
       </a>
 
     </div>
   </div>
 </section>
 
-<!-- FEATURED DISCOVERY -->
+<!-- MARKETPLACE -->
 
-<section class="content-section featured">
+<section class="section marketplace-section">
   <div class="container">
 
-    <div class="section-header">
-      <div class="eyebrow">Explore NexLi</div>
+    <div class="marketplace-banner">
 
-      <h2>Something for Everyone</h2>
+      <div>
+        <div class="section-kicker">The NexLi marketplace</div>
 
-      <p>
-        Whether you're shopping for products or searching
-        for a service provider, your next opportunity is waiting.
-      </p>
-    </div>
+        <h2>Everything Starts with a Discovery.</h2>
 
-    <div class="featured-grid">
-
-      <div class="featured-card">
-        <div class="featured-image blue">📦</div>
-
-        <div class="featured-content">
-          <span class="featured-label">PRODUCTS</span>
-
-          <h3>Find Products You Need</h3>
-
-          <p>
-            Explore products from independent sellers
-            and discover options that suit your needs.
-          </p>
-
-          <a href="marketplace.html" class="featured-link">
-            Explore Products →
-          </a>
-        </div>
+        <p>
+          Explore published products and services from independent
+          sellers. Compare available offerings, discover new businesses
+          and find what works for you.
+        </p>
       </div>
 
-      <div class="featured-card">
-        <div class="featured-image gold">🤝</div>
-
-        <div class="featured-content">
-          <span class="featured-label">SERVICES</span>
-
-          <h3>Discover Skilled Professionals</h3>
-
-          <p>
-            Connect with service providers offering
-            expertise across different industries.
-          </p>
-
-          <a href="marketplace.html" class="featured-link">
-            Explore Services →
-          </a>
-        </div>
-      </div>
-
-      <div class="featured-card">
-        <div class="featured-image green">💬</div>
-
-        <div class="featured-content">
-          <span class="featured-label">NEGOTIATION</span>
-
-          <h3>Make Your Offer</h3>
-
-          <p>
-            NexLi is designed to make buying and selling
-            more flexible through price negotiation.
-          </p>
-
-          <a href="marketplace.html" class="featured-link">
-            Start Exploring →
-          </a>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="center-button">
-      <a href="marketplace.html" class="btn btn-gold">
-        Browse the Marketplace →
+      <a href="marketplace.html" class="btn btn-dark">
+        Browse Marketplace →
       </a>
+
     </div>
 
   </div>
@@ -984,17 +1031,15 @@
 
 <!-- HOW IT WORKS -->
 
-<section class="content-section how-it-works" id="how-it-works">
+<section class="section steps-section" id="how-it-works">
   <div class="container">
 
-    <div class="section-header">
-      <div class="eyebrow">Simple and straightforward</div>
-
+    <div class="section-heading center">
+      <div class="section-kicker">Simple by design</div>
       <h2>How NexLi Works</h2>
-
       <p>
-        A marketplace designed to make discovering,
-        connecting and trading easier.
+        A straightforward marketplace experience for buyers,
+        sellers and service providers.
       </p>
     </div>
 
@@ -1002,124 +1047,108 @@
 
       <div class="step-card">
         <div class="step-number">01</div>
-
         <h3>Discover</h3>
-
         <p>
-          Browse products and services listed by independent
-          sellers and service providers. Find what matches
-          your needs.
+          Explore products and services listed by independent
+          sellers. Search and find offerings that match your needs.
         </p>
       </div>
 
       <div class="step-card">
         <div class="step-number">02</div>
-
-        <h3>Connect & Negotiate</h3>
-
+        <h3>Connect and Negotiate</h3>
         <p>
-          Explore the available deal terms, communicate
-          with sellers and make offers on the products
-          and services you want.
+          Engage with sellers, communicate your interests
+          and work towards an agreement that suits both parties.
         </p>
       </div>
 
       <div class="step-card">
         <div class="step-number">03</div>
-
         <h3>Reach an Agreement</h3>
-
         <p>
-          Work towards an agreement with the seller,
-          confirm the terms and proceed with your
-          transaction directly.
+          Confirm the agreed terms with the seller and
+          proceed with your transaction.
         </p>
       </div>
 
     </div>
+
   </div>
 </section>
 
-<!-- NEGOTIATION FEATURE -->
+<!-- NEGOTIATION -->
 
-<section class="content-section negotiation">
-  <div class="container">
+<section class="section negotiation-section">
+  <div class="container negotiation-inner">
 
-    <div class="negotiation-content">
+    <div>
+      <div class="eyebrow">A different way to trade</div>
 
-      <div>
-        <div class="eyebrow">A different marketplace experience</div>
+      <h2>Because the Best Deals Begin with a Conversation.</h2>
 
-        <h2>Why Should Buying and Selling Be a One-Way Conversation?</h2>
+      <p class="description">
+        NexLi is designed to make buying and selling more interactive.
+        Instead of treating every listed price as the end of the
+        conversation, our vision is to give buyers and sellers
+        a structured way to negotiate.
+      </p>
 
-        <p>
-          Traditional marketplaces often give buyers limited
-          flexibility when it comes to pricing. NexLi is built
-          around a more interactive approach.
-        </p>
+      <a href="marketplace.html" class="btn btn-gold">
+        Discover NexLi →
+      </a>
+    </div>
 
-        <p>
-          Sellers can define their asking prices and acceptable
-          negotiation limits, while buyers can make offers
-          and work towards mutually acceptable deals.
-        </p>
+    <div class="negotiation-panel">
 
-        <a href="marketplace.html" class="btn btn-gold">
-          Explore NexLi →
-        </a>
+      <h3>Designed for Better Deals</h3>
+
+      <div class="feature-row">
+        <span>Sellers define their prices</span>
+        <span class="feature-check">✓</span>
       </div>
 
-      <div class="negotiation-panel">
-
-        <h3>Built Around Better Deals</h3>
-
-        <div class="negotiation-item">
-          <strong>Seller sets the price</strong>
-          <span>✓</span>
-        </div>
-
-        <div class="negotiation-item">
-          <strong>Buyer makes an offer</strong>
-          <span>✓</span>
-        </div>
-
-        <div class="negotiation-item">
-          <strong>Negotiation within seller limits</strong>
-          <span>✓</span>
-        </div>
-
-        <div class="negotiation-item">
-          <strong>Seller confirms the agreement</strong>
-          <span>✓</span>
-        </div>
-
-        <p class="negotiation-note">
-          Negotiation and transaction tools are being developed
-          as part of the NexLi marketplace experience.
-        </p>
-
+      <div class="feature-row">
+        <span>Buyers make offers</span>
+        <span class="feature-check">✓</span>
       </div>
+
+      <div class="feature-row">
+        <span>Negotiation respects seller limits</span>
+        <span class="feature-check">✓</span>
+      </div>
+
+      <div class="feature-row">
+        <span>Sellers confirm agreements</span>
+        <span class="feature-check">✓</span>
+      </div>
+
+      <p class="panel-note">
+        NexLi's full enquiry and negotiation capabilities are
+        being developed. The experience will expand as these
+        features become available.
+      </p>
 
     </div>
+
   </div>
 </section>
 
-<!-- SELLER SECTION -->
+<!-- SELLERS -->
 
-<section class="seller-section">
+<section class="section seller-section">
   <div class="container">
 
-    <div class="seller-box">
+    <div class="seller-banner">
 
       <div>
-        <div class="eyebrow">For sellers and service providers</div>
+        <div class="eyebrow">For businesses and independent sellers</div>
 
-        <h2>Ready to Grow Your Business?</h2>
+        <h2>Take Your Business to NexLi.</h2>
 
         <p>
-          Create your NexLi account, establish your storefront
-          and start showcasing your products or services to
-          potential customers.
+          Create your seller account, establish your storefront
+          and showcase your products or services to potential customers.
         </p>
       </div>
 
@@ -1128,6 +1157,7 @@
       </a>
 
     </div>
+
   </div>
 </section>
 
@@ -1143,14 +1173,14 @@
 
         <p>
           A smarter marketplace connecting buyers,
-          independent sellers and service providers
-          through discovery, communication and negotiation.
+          independent sellers and service providers through
+          discovery, communication and negotiation.
         </p>
       </div>
 
       <div class="footer-column">
-        <h3>Explore</h3>
-        <a href="marketplace.html">Marketplace</a>
+        <h3>Marketplace</h3>
+        <a href="marketplace.html">Explore Listings</a>
         <a href="marketplace.html">Products</a>
         <a href="marketplace.html">Services</a>
         <a href="#categories">Categories</a>
@@ -1164,16 +1194,16 @@
       </div>
 
       <div class="footer-column">
-        <h3>About NexLi</h3>
+        <h3>Discover</h3>
         <a href="#how-it-works">How It Works</a>
-        <a href="#categories">Discover Categories</a>
-        <a href="marketplace.html">Explore Listings</a>
+        <a href="#categories">Explore Categories</a>
+        <a href="marketplace.html">Find Products</a>
       </div>
 
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="currentYear"></span> NexLi. All rights reserved.</span>
+      <span>© <span id="year"></span> NexLi. All rights reserved.</span>
       <span>Discover. Connect. Negotiate.</span>
     </div>
 
@@ -1184,22 +1214,20 @@
   // MOBILE NAVIGATION
 
   const menuToggle = document.getElementById("menuToggle");
-  const navContent = document.getElementById("navContent");
+  const headerMenu = document.getElementById("headerMenu");
 
   menuToggle.addEventListener("click", function () {
-    const isOpen = navContent.classList.toggle("open");
+    const opened = headerMenu.classList.toggle("open");
 
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.textContent = opened ? "✕" : "☰";
+    menuToggle.setAttribute("aria-expanded", String(opened));
   });
 
-  // CLOSE MOBILE MENU AFTER CLICKING A LINK
-
-  document.querySelectorAll(".nav-content a").forEach(link => {
+  document.querySelectorAll(".header-menu a").forEach(link => {
     link.addEventListener("click", function () {
-      navContent.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
+      headerMenu.classList.remove("open");
       menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
     });
   });
 
@@ -1208,18 +1236,20 @@
   document.getElementById("homeSearch").addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const searchTerm = document.getElementById("homeSearchInput").value.trim();
+    const query = document.getElementById("searchInput").value.trim();
 
-    if (searchTerm) {
-      window.location.href = "marketplace.html?search=" + encodeURIComponent(searchTerm);
+    if (query) {
+      window.location.href =
+        "marketplace.html?search=" + encodeURIComponent(query);
     } else {
       window.location.href = "marketplace.html";
     }
   });
 
-  // CURRENT YEAR
+  // FOOTER YEAR
 
-  document.getElementById("currentYear").textContent = new Date().getFullYear();
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
