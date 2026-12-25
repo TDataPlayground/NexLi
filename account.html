@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Your NexLi Account</title>
+<style>
+:root {
+  --navy:#071629;
+  --navy2:#102744;
+  --gold:#e5b94f;
+  --white:#fff;
+  --muted:#687589;
+  --line:#e5e9ef;
+  --bg:#f5f7fa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--navy);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:20px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--gold)}
+header a{color:white;text-decoration:none;font-size:14px}
+main{
+  max-width:850px;
+  margin:45px auto;
+  padding:0 20px;
+}
+.intro{text-align:center;margin-bottom:30px}
+.intro h1{font-size:34px;margin:0 0 10px}
+.intro p{color:var(--muted);line-height:1.6}
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 12px 40px rgba(7,22,41,.06);
+}
+.step-title{font-size:18px;font-weight:700;margin-bottom:17px}
+.roles{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-bottom:30px;
+}
+.role{
+  border:2px solid var(--line);
+  border-radius:13px;
+  padding:22px;
+  cursor:pointer;
+  transition:.2s;
+  background:white;
+  text-align:left;
+  color:var(--navy);
+}
+.role:hover{border-color:var(--gold)}
+.role.active{
+  border-color:var(--gold);
+  background:#fffaf0;
+  box-shadow:0 0 0 3px rgba(229,185,79,.13);
+}
+.role .emoji{font-size:30px;margin-bottom:12px}
+.role h3{margin:0 0 8px;font-size:18px}
+.role p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.role .choose{display:inline-block;margin-top:15px;font-size:12px;font-weight:700}
+form{border-top:1px solid var(--line);padding-top:25px}
+.fields{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700}
+input,select,textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #dce2e9;
+  border-radius:9px;
+  font-size:14px;
+  outline:none;
+  background:white;
+}
+input:focus,select:focus,textarea:focus{border-color:#c99c32;box-shadow:0 0 0 3px rgba(229,185,79,.12)}
+.section-heading{
+  grid-column:1/-1;
+  font-size:15px;
+  font-weight:700;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.section-heading small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
+button{
+  border:0;
+  background:var(--gold);
+  color:var(--navy);
+  padding:15px 20px;
+  width:100%;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:24px;
+}
+button:hover{background:#d8aa3d}
+.notice{
+  display:none;
+  margin-top:18px;
+  padding:14px;
+  background:#fff7e5;
+  border:1px solid #f0d99d;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+.login{text-align:center;margin-top:22px;font-size:14px;color:var(--muted)}
+.login a{color:#9a7119;font-weight:700;text-decoration:none}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+@media(max-width:600px){
+  main{margin:25px auto}
+  .panel{padding:20px}
+  .roles,.fields{grid-template-columns:1fr}
+  .field.full,.section-heading{grid-column:auto}
+  .intro h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Nex<span>Li</span></div>
+  <a href="index.html">← Back to marketplace</a>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Join the NexLi marketplace</h1>
+    <p>Create your account and become part of a marketplace where people
+    buy, sell, discover services and negotiate better deals.</p>
+  </div>
+
+  <div class="panel">
+    <div class="step-title">First, what would you like to do on NexLi?</div>
+
+    <div class="roles">
+      <button type="button" class="role" id="buyerRole"
+        onclick="chooseRole('buyer')">
+        <div class="emoji">🛍️</div>
+        <h3>I want to shop</h3>
+        <p>Discover products, purchase services, contact vendors and negotiate prices.</p>
+        <span class="choose">SELECT CUSTOMER ACCOUNT →</span>
+      </button>
+
+      <button type="button" class="role" id="sellerRole"
+        onclick="chooseRole('seller')">
+        <div class="emoji">🏪</div>
+        <h3>I want to sell</h3>
+        <p>Open a storefront, list products or services, manage offers and grow your business.</p>
+        <span class="choose">SELECT SELLER ACCOUNT →</span>
+      </button>
+    </div>
+
+    <form id="registrationForm">
+      <div class="step-title" id="formTitle">Your account information</div>
+
+      <div class="fields">
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" required placeholder="Your first name">
+        </div>
+
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" required placeholder="Your last name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" type="tel" required placeholder="+234...">
+        </div>
+
+        <div class="field full">
+          <label for="country">Country</label>
+          <input id="country" required placeholder="Your country">
+        </div>
+
+        <div class="section-heading hidden" id="sellerHeading">
+          Seller / service provider information
+          <small>Tell customers what you offer on NexLi.</small>
+        </div>
+
+        <div class="field full hidden" id="businessField">
+          <label for="businessName">Business or storefront name</label>
+          <input id="businessName" placeholder="Your business name">
+        </div>
+
+        <div class="field hidden" id="businessTypeField">
+          <label for="businessType">What will you offer?</label>
+          <select id="businessType">
+            <option value="">Select an option</option>
+            <option value="products">Physical products</option>
+            <option value="services">Services</option>
+            <option value="both">Both products and services</option>
+          </select>
+        </div>
+
+        <div class="field hidden" id="categoryField">
+          <label for="businessCategory">Business category</label>
+          <input id="businessCategory" placeholder="e.g. Fashion, Electronics, Repairs">
+        </div>
+
+        <div class="field full hidden" id="descriptionField">
+          <label for="businessDescription">Short business description</label>
+          <textarea id="businessDescription" rows="3"
+            placeholder="Describe your business or services..."></textarea>
+        </div>
+
+        <div class="section-heading">
+          Secure your account
+          <small>Choose a strong password. Never share it with anyone.</small>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" required minlength="8"
+            placeholder="At least 8 characters">
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" required minlength="8"
+            placeholder="Enter password again">
+        </div>
+      </div>
+
+      <button type="submit" id="submitButton">Select an account type to continue</button>
+
+      <div class="notice" id="notice"></div>
+    </form>
+
+    <div class="login">
+      Already have a NexLi account? <a href="login.html">Sign in</a>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 NexLi Marketplace. All rights reserved.</footer>
+
+<script>
+let selectedRole = "";
+
+const buyerRole = document.getElementById("buyerRole");
+const sellerRole = document.getElementById("sellerRole");
+const sellerFields = [
+  "sellerHeading",
+  "businessField",
+  "businessTypeField",
+  "categoryField",
+  "descriptionField"
+];
+
+function chooseRole(role) {
+  selectedRole = role;
+
+  buyerRole.classList.toggle("active", role === "buyer");
+  sellerRole.classList.toggle("active", role === "seller");
+
+  sellerFields.forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", role !== "seller");
+  });
+
+  const seller = role === "seller";
+
+  document.getElementById("formTitle").textContent =
+    seller ? "Create your seller account" : "Create your customer account";
+
+  document.getElementById("submitButton").textContent =
+    seller ? "Continue as a seller" : "Continue as a customer";
+
+  document.getElementById("businessName").required = seller;
+  document.getElementById("businessType").required = seller;
+}
+
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const notice = document.getElementById("notice");
+  notice.style.display = "block";
+
+  if (!selectedRole) {
+    notice.textContent = "Please select whether you want to shop or sell before continuing.";
+    return;
+  }
+
+  if (document.getElementById("password").value !==
+      document.getElementById("confirmPassword").value) {
+    notice.textContent = "Your passwords do not match. Please check them.";
+    return;
+  }
+
+  notice.textContent =
+    "Your " + (selectedRole === "seller" ? "seller" : "customer") +
+    " registration form is working. Secure account creation and database connection " +
+    "will be activated in the next development stage. No password has been saved or transmitted.";
+});
+</script>
+
+</body>
+</html>
