@@ -2,237 +2,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign In | NexLi</title>
-<style>
-:root{
-  --navy:#071629;
-  --navy2:#102744;
-  --gold:#e5b94f;
-  --white:#fff;
-  --muted:#718096;
-  --line:#e4e9ef;
-  --bg:#f4f6f9;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--navy);
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-}
-header{
-  background:var(--navy);
-  padding:19px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.logo{
-  color:white;
-  font-size:27px;
-  font-weight:800;
-  letter-spacing:-1px;
-  text-decoration:none;
-}
-.logo span{color:var(--gold)}
-header a.back{color:white;text-decoration:none;font-size:14px}
-main{
-  width:100%;
-  max-width:480px;
-  margin:55px auto;
-  padding:0 20px;
-  flex:1;
-}
-.panel{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:34px;
-  box-shadow:0 12px 40px rgba(7,22,41,.06);
-}
-h1{font-size:29px;margin:0 0 9px}
-.subtitle{
-  color:var(--muted);
-  line-height:1.6;
-  font-size:14px;
-  margin:0 0 28px;
-}
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  margin-bottom:19px;
-}
-label{font-size:13px;font-weight:700}
-input{
-  width:100%;
-  padding:14px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  font-size:14px;
-  outline:none;
-}
-input:focus{
-  border-color:#c99c32;
-  box-shadow:0 0 0 3px rgba(229,185,79,.13);
-}
-.password-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.password-row button{
-  border:0;
-  background:none;
-  color:#997018;
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer;
-}
-.submit{
-  width:100%;
-  border:0;
-  background:var(--gold);
-  color:var(--navy);
-  padding:15px;
-  border-radius:9px;
-  font-size:15px;
-  font-weight:800;
-  cursor:pointer;
-  margin-top:7px;
-}
-.submit:hover{background:#d8aa3d}
-.message{
-  display:none;
-  margin-top:17px;
-  padding:13px;
-  border-radius:9px;
-  background:#fff7e5;
-  border:1px solid #f0d99d;
-  color:#70521b;
-  font-size:13px;
-  line-height:1.6;
-}
-.register{
-  text-align:center;
-  margin-top:24px;
-  color:var(--muted);
-  font-size:14px;
-}
-.register a{color:#997018;font-weight:700;text-decoration:none}
-.divider{
-  border-top:1px solid var(--line);
-  margin:25px 0;
-}
-.security{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  text-align:center;
-}
-footer{
-  text-align:center;
-  padding:22px;
-  color:var(--muted);
-  font-size:12px;
-}
-@media(max-width:500px){
-  main{margin:30px auto}
-  .panel{padding:25px 20px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | NexLi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 35px 16px;
+      display: grid; place-items: center;
+      background: #081426; font-family: Arial, sans-serif;
+      color: #172033;
+    }
+    .container {
+      width: 100%; max-width: 440px; padding: 38px;
+      background: #fff; border-radius: 18px;
+      box-shadow: 0 15px 50px #0005;
+    }
+    .brand { text-align: center; margin-bottom: 28px; }
+    .brand a { color: #0b1c35; text-decoration: none; font-size: 34px; font-weight: 800; }
+    .brand span { color: #d5a52d; }
+    h1 { text-align: center; margin-bottom: 9px; }
+    .intro { text-align: center; color: #667085; line-height: 1.5; margin-bottom: 28px; }
+    .field { margin-bottom: 19px; }
+    label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+    input {
+      width: 100%; padding: 14px; border: 1px solid #d6dce5;
+      border-radius: 8px; font: inherit;
+    }
+    input:focus { outline: 2px solid #e4bd5d; border-color: #d5a52d; }
+    button {
+      width: 100%; padding: 15px; border: 0; border-radius: 9px;
+      background: #d5a52d; color: #101b2d; font-size: 16px;
+      font-weight: 800; cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .message { display: none; padding: 12px; margin: 15px 0; background: #f4f6f8; border-radius: 8px; line-height: 1.5; }
+    .bottom { text-align: center; margin-top: 23px; color: #667085; line-height: 1.6; }
+    a { color: #9a7214; font-weight: 700; }
+    @media(max-width:480px) { .container { padding: 28px 20px; } }
+  </style>
 </head>
 <body>
-
-<header>
-  <a class="logo" href="index.html">Nex<span>Li</span></a>
-  <a class="back" href="index.html">← Marketplace</a>
-</header>
-
-<main>
-  <div class="panel">
-    <h1>Welcome back!</h1>
-    <p class="subtitle">
-      Sign in to your NexLi account to continue shopping,
-      managing your store or discovering great services.
-    </p>
+  <main class="container">
+    <div class="brand"><a href="index.html">Nex<span>Li</span></a></div>
+    <h1>Welcome back</h1>
+    <p class="intro">Sign in to continue shopping or manage your NexLi store.</p>
 
     <form id="loginForm">
       <div class="field">
-        <label for="email">Email address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="Enter your email address"
-          autocomplete="email"
-          required
-        >
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" required autocomplete="email">
       </div>
-
       <div class="field">
-        <div class="password-row">
-          <label for="password">Password</label>
-          <button type="button" id="togglePassword">Show password</button>
-        </div>
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter your password"
-          autocomplete="current-password"
-          required
-        >
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password">
       </div>
 
-      <button class="submit" type="submit">Sign in to NexLi</button>
-      <div class="message" id="message"></div>
+      <div id="loginMessage" class="message" role="status" aria-live="polite"></div>
+      <button type="submit">Sign In</button>
     </form>
 
-    <div class="divider"></div>
+    <p class="bottom">
+      Don't have an account? <a href="account.html">Create one</a>
+      <br><br>
+      <a href="index.html">← Back to NexLi marketplace</a>
+    </p>
+  </main>
 
-    <div class="security">
-      Your account will give you access to the appropriate
-      NexLi dashboard based on your registered account type.
-    </div>
-
-    <div class="register">
-      New to NexLi? <a href="account.html">Create an account</a>
-    </div>
-  </div>
-</main>
-
-<footer>© 2026 NexLi Marketplace. All rights reserved.</footer>
-
-<script>
-const password = document.getElementById("password");
-const toggle = document.getElementById("togglePassword");
-
-toggle.addEventListener("click", function(){
-  if(password.type === "password"){
-    password.type = "text";
-    toggle.textContent = "Hide password";
-  }else{
-    password.type = "password";
-    toggle.textContent = "Show password";
-  }
-});
-
-document.getElementById("loginForm").addEventListener("submit",function(event){
-  event.preventDefault();
-
-  const message = document.getElementById("message");
-  message.style.display = "block";
-
-  message.textContent =
-    "The sign-in interface is ready. Secure authentication has not yet " +
-    "been connected, so no credentials have been transmitted or stored. " +
-    "We'll activate sign-in when the database and authentication system are ready.";
-});
-</script>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/auth.js"></script>
 </body>
 </html>
