@@ -1,0 +1,1432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09172d">
+  <meta name="description" content="NexLi is an intelligent marketplace for products, services and smarter bargaining.">
+  <title>NexLi — Buy Smarter. Sell Better.</title>
+
+  <style>
+    :root {
+      --navy: #09172d;
+      --navy2: #102440;
+      --navy3: #183453;
+      --gold: #d8ad55;
+      --gold-light: #f1d18b;
+      --white: #ffffff;
+      --muted: #718096;
+      --background: #f6f8fb;
+      --border: #e7ebf1;
+      --green: #15966a;
+      --shadow: 0 12px 35px rgba(9,23,45,.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: var(--background);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    .announcement {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      letter-spacing: .3px;
+    }
+
+    .announcement span { color: var(--gold-light); }
+
+    header {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: var(--navy);
+    }
+
+    .logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: #bd913b; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 11px 17px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    .btn-dark {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 25px;
+      color: var(--navy);
+    }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 85% 15%, rgba(216,173,85,.2), transparent 35%),
+        linear-gradient(125deg, #09172d, #102c4c);
+      color: white;
+      padding: 75px 0 65px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 800;
+      margin-bottom: 17px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.5vw, 66px);
+      line-height: 1.08;
+      letter-spacing: -2.5px;
+      max-width: 650px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-description {
+      color: #c5d1df;
+      margin: 22px 0 28px;
+      max-width: 520px;
+      font-size: 15px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero .btn { padding: 14px 22px; }
+
+    .hero-visual {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 26px;
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 25px 65px rgba(0,0,0,.15);
+    }
+
+    .visual-label {
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: 800;
+      margin-bottom: 17px;
+    }
+
+    .deal-card {
+      background: white;
+      color: var(--navy);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .deal-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .deal-card h3 { margin: 15px 0 5px; }
+
+    .deal-price {
+      font-size: 27px;
+      font-weight: 900;
+    }
+
+    .deal-tag {
+      display: inline-block;
+      background: #e5f5ed;
+      color: #147c52;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 20px;
+    }
+
+    .deal-footer {
+      margin-top: 17px;
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .trust-strip {
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      padding: 24px 0;
+      gap: 18px;
+    }
+
+    .trust-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .trust-icon {
+      width: 39px;
+      height: 39px;
+      border-radius: 10px;
+      background: #fbf4e5;
+      color: #aa7d28;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+
+    .trust-item strong { display: block; font-size: 12px; }
+    .trust-item small { color: var(--muted); font-size: 10px; }
+
+    section { padding: 65px 0; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 27px;
+    }
+
+    .section-heading h2 {
+      font-size: 27px;
+      letter-spacing: -.7px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .text-link {
+      color: #a67b2d;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(6,1fr);
+      gap: 15px;
+    }
+
+    .category {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 12px;
+      text-align: center;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .category-icon { font-size: 28px; margin-bottom: 8px; }
+    .category strong { display: block; font-size: 12px; }
+    .category small { color: var(--muted); font-size: 10px; }
+
+    .market-section { background: white; }
+
+    .market-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      background: white;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 8px;
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 12px 10px;
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 13px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 19px;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      transition: .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-image {
+      height: 190px;
+      background: #eef1f5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .4s;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.06);
+    }
+
+    .product-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 9px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-weight: 900;
+    }
+
+    .product-info { padding: 15px; }
+
+    .product-category {
+      color: #a77c30;
+      text-transform: uppercase;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .7px;
+    }
+
+    .product-info h3 {
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    .product-location {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 13px;
+      gap: 7px;
+    }
+
+    .product-price { font-size: 16px; font-weight: 900; }
+
+    .product-price small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 400;
+    }
+
+    .negotiate-btn {
+      background: var(--navy);
+      color: white;
+      border: 0;
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .negotiate-btn:hover { background: var(--navy3); }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      grid-column: 1/-1;
+    }
+
+    .services-section { background: #f4f6fa; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .service-card .service-icon { font-size: 30px; }
+    .service-card h3 { font-size: 16px; margin: 12px 0 5px; }
+    .service-card p { color: var(--muted); font-size: 12px; }
+    .service-card .service-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #a77c30;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .seller-banner {
+      background: linear-gradient(110deg,#09172d,#173656);
+      color: white;
+      border-radius: 17px;
+      padding: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .seller-banner h2 {
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .seller-banner p {
+      color: #c6d2e1;
+      font-size: 13px;
+      max-width: 520px;
+    }
+
+    .seller-banner .btn { white-space: nowrap; }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .how-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    .how-number {
+      color: var(--gold);
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .how-card h3 { margin: 8px 0; font-size: 16px; }
+    .how-card p { font-size: 12px; color: var(--muted); }
+
+    footer {
+      background: #071326;
+      color: white;
+      padding: 55px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 35px;
+    }
+
+    .footer-brand p {
+      color: #9bacc0;
+      font-size: 12px;
+      max-width: 280px;
+      margin-top: 12px;
+    }
+
+    footer h4 { font-size: 12px; margin-bottom: 15px; }
+    footer ul { list-style: none; }
+    footer li { margin: 9px 0; }
+    footer li a { color: #9bacc0; font-size: 11px; }
+    footer li a:hover { color: var(--gold); }
+
+    .copyright {
+      border-top: 1px solid #20334b;
+      padding-top: 18px;
+      color: #8da0b7;
+      font-size: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* Negotiation modal */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3,12,25,.72);
+      display: none;
+      place-items: center;
+      z-index: 500;
+      padding: 15px;
+    }
+
+    .modal-overlay.show { display: grid; }
+
+    .chat-modal {
+      width: min(440px,100%);
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+    }
+
+    .chat-header {
+      background: var(--navy);
+      color: white;
+      padding: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-header small {
+      display: block;
+      color: #c2d1df;
+      font-size: 10px;
+    }
+
+    .chat-close {
+      background: none;
+      color: white;
+      border: 0;
+      font-size: 23px;
+    }
+
+    .chat-product {
+      padding: 12px 17px;
+      background: #f6f8fb;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-messages {
+      height: 300px;
+      overflow-y: auto;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      padding: 10px 12px;
+      border-radius: 11px;
+      max-width: 85%;
+      font-size: 12px;
+    }
+
+    .message.bot {
+      background: #edf1f6;
+      align-self: flex-start;
+    }
+
+    .message.user {
+      background: var(--navy);
+      color: white;
+      align-self: flex-end;
+    }
+
+    .chat-input-area {
+      padding: 13px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px;
+      font-size: 12px;
+      outline-color: var(--gold);
+    }
+
+    .chat-note {
+      padding: 8px 13px 12px;
+      color: var(--muted);
+      font-size: 9px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: white;
+      padding: 13px 18px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: var(--shadow);
+      z-index: 900;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    @media(max-width:900px) {
+      .nav-links { gap: 13px; }
+      .products-grid { grid-template-columns: repeat(3,1fr); }
+      .categories { grid-template-columns: repeat(3,1fr); }
+      .trust-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width:650px) {
+      .navbar { min-height: 65px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-actions .btn-outline { display: none; }
+      .hero { padding: 55px 0 45px; }
+      .hero-content { grid-template-columns: 1fr; gap: 30px; }
+      .hero h1 { font-size: 43px; }
+      .hero-visual { max-width: 440px; }
+      section { padding: 45px 0; }
+      .products-grid { grid-template-columns: repeat(2,1fr); gap: 11px; }
+      .product-image { height: 145px; }
+      .product-info { padding: 11px; }
+      .product-info h3 { font-size: 12px; }
+      .product-price { font-size: 13px; }
+      .negotiate-btn { padding: 8px; font-size: 9px; }
+      .categories { grid-template-columns: repeat(3,1fr); gap: 8px; }
+      .category { padding: 15px 5px; }
+      .category strong { font-size: 10px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: 1fr; }
+      .seller-banner { padding: 27px; flex-direction: column; align-items: flex-start; }
+      .seller-banner h2 { font-size: 24px; }
+      .footer-grid { grid-template-columns: repeat(2,1fr); }
+      .section-heading h2 { font-size: 23px; }
+      .copyright { flex-direction: column; }
+    }
+
+    @media(max-width:360px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    Welcome to NexLi — <span>Where smarter shopping begins.</span>
+  </div>
+
+  <header>
+    <div class="container navbar">
+
+      <a href="#" class="logo">Nex<span>Li</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#services">Services</a>
+        <a href="#sell">Become a seller</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="showToast('Account registration will be available in a future release.')">Sign in</button>
+        <button class="btn btn-gold" onclick="showToast('Seller registration will be available in a future release.')">Start selling</button>
+      </div>
+
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-content">
+
+        <div>
+          <div class="eyebrow">A smarter way to buy and sell</div>
+
+          <h1>
+            Don't just shop.<br>
+            <span>Negotiate.</span><br>
+            Get more.
+          </h1>
+
+          <p class="hero-description">
+            Discover amazing products and services, connect directly
+            with sellers, and enjoy a smarter marketplace experience
+            powered by intelligent bargaining.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#marketplace" class="btn btn-gold">Explore marketplace →</a>
+            <a href="#sell" class="btn btn-outline">Become a seller</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-label">INTRODUCING NEXLI SMART BARGAINING</div>
+
+          <div class="deal-card">
+            <div class="deal-top">
+              <span>Example negotiation</span>
+              <span>✦ NexLi AI</span>
+            </div>
+
+            <h3>Premium laptop</h3>
+            <div class="deal-price">₦850,000</div>
+            <div style="color:#718096;font-size:11px;">Illustrative asking price</div>
+
+            <div style="margin-top:17px;">
+              <span class="deal-tag">Smart bargaining experience</span>
+            </div>
+
+            <div class="deal-footer">
+              Chat with the seller or explore a proposed negotiation.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+
+        <div class="trust-item">
+          <div class="trust-icon">✦</div>
+          <div><strong>Smart shopping</strong><small>Discover more possibilities</small></div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">↔</div>
+          <div><strong>Direct connections</strong><small>Talk to sellers directly</small></div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">◈</div>
+          <div><strong>Flexible pricing</strong><small>Explore better deals</small></div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">◎</div>
+          <div><strong>Products & services</strong><small>Everything in one place</small></div>
+        </div>
+
+      </div>
+    </div>
+
+    <section id="categories">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <h2>Explore categories</h2>
+            <p>Find exactly what you're looking for.</p>
+          </div>
+          <a href="#marketplace" class="text-link">Explore all →</a>
+        </div>
+
+        <div class="categories">
+
+          <div class="category" onclick="filterCategory('Electronics')">
+            <div class="category-icon">💻</div>
+            <strong>Electronics</strong>
+            <small>Gadgets & devices</small>
+          </div>
+
+          <div class="category" onclick="filterCategory('Fashion')">
+            <div class="category-icon">👕</div>
+            <strong>Fashion</strong>
+            <small>Style & accessories</small>
+          </div>
+
+          <div class="category" onclick="filterCategory('Home')">
+            <div class="category-icon">🏠</div>
+            <strong>Home & living</strong>
+            <small>Everything for home</small>
+          </div>
+
+          <div class="category" onclick="filterCategory('Automotive')">
+            <div class="category-icon">🚗</div>
+            <strong>Automotive</strong>
+            <small>Cars & accessories</small>
+          </div>
+
+          <div class="category" onclick="filterCategory('Beauty')">
+            <div class="category-icon">✨</div>
+            <strong>Beauty</strong>
+            <small>Care & wellness</small>
+          </div>
+
+          <div class="category" onclick="filterCategory('Services')">
+            <div class="category-icon">🛠️</div>
+            <strong>Services</strong>
+            <small>Professional experts</small>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="market-section" id="marketplace">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <h2>Discover the marketplace</h2>
+            <p>Explore products and find your next great deal.</p>
+          </div>
+          <span class="text-link">NEXLI MARKETPLACE</span>
+        </div>
+
+        <div class="market-controls">
+
+          <div class="search-box">
+            <span>⌕</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search products..."
+              oninput="filterProducts()"
+            >
+          </div>
+
+          <div class="filter-buttons">
+            <button class="filter-btn active" onclick="setFilter('All',this)">All</button>
+            <button class="filter-btn" onclick="setFilter('Electronics',this)">Electronics</button>
+            <button class="filter-btn" onclick="setFilter('Fashion',this)">Fashion</button>
+            <button class="filter-btn" onclick="setFilter('Home',this)">Home</button>
+            <button class="filter-btn" onclick="setFilter('Automotive',this)">Automotive</button>
+            <button class="filter-btn" onclick="setFilter('Beauty',this)">Beauty</button>
+          </div>
+
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+
+          <article class="product-card" data-category="Electronics" data-name="Apple MacBook Pro 14">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600" alt="MacBook laptop" loading="lazy">
+              <span class="product-label">FEATURED</span>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Electronics</div>
+              <h3>Apple MacBook Pro 14"</h3>
+              <div class="product-location">📍 Lagos, Nigeria</div>
+              <div class="product-bottom">
+                <div class="product-price">₦2,450,000<small>Asking price</small></div>
+                <button class="negotiate-btn" onclick="openNegotiation('Apple MacBook Pro 14',2450000)">Negotiate</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Electronics" data-name="Premium smartphone">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="Smartphone" loading="lazy">
+              <span class="product-label">POPULAR</span>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Electronics</div>
+              <h3>Premium Smartphone</h3>
+              <div class="product-location">📍 Abuja, Nigeria</div>
+              <div class="product-bottom">
+                <div class="product-price">₦850,000<small>Asking price</small></div>
+                <button class="negotiate-btn" onclick="openNegotiation('Premium Smartphone',850000)">Negotiate</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Fashion" data-name="Classic sneakers">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Red sneakers" loading="lazy">
+            </div>
+            <div class="product-info">
+              <div class="product-category">Fashion</div>
+              <h3>Classic Sneakers</h3>
+              <div class="product-location">📍 Port Harcourt, Nigeria</div>
+              <div class="product-bottom">
+                <div class="product-price">₦75,000<small>Asking price</small></div>
+                <button class="negotiate-btn" onclick="openNegotiation('Classic Sneakers',75000)">Negotiate</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Home" data-name="Modern living room chair">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600" alt="Modern furniture" loading="lazy">
+            </div>
+            <div class="product-info">
+              <div class="product-category">Home & living</div>
+              <h3>Modern Living Room Furniture</h3>
+              <div class="product-location">📍 Lagos, Nigeria</div>
+              <div class="product-bottom">
+                <div class="product-price">₦320,000<small>Asking price</small></div>
+                <button class="negotiate-btn" onclick="openNegotiation('Modern Living Room Furniture',320000)">Negotiate</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Automotive" data-name="Automotive wheel">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600" alt="Automotive equipment" loading="lazy">
+            </div>
+            <div class="product-info">
+              <div class="product-category">Automotive</div>
+              <h3>Automotive Accessories</h3>
+              <div class="product-location">📍 Enugu, Nigeria</div>
+              <div class="product-bottom">
+                <div class="product-price">₦110,000<small>Asking price</small></div>
+                <button class="negotiate-btn" onclick="openNegotiation('Automotive Accessories',110000)">Negotiate</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Beauty" data-name="Beauty skincare collection">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Beauty products" loading="lazy">
+            </div>
+            <div class="product-info">
+              <div class="product-category">Beauty</div>
+              <h3>Beauty & Skincare Collection</h3>
+              <div class="product-location">📍 Abuja, Nigeria</div>
+              <div class="product-bottom">
+                <div class="product-price">₦45,000<small>Asking price</small></div>
+                <button class="negotiate-btn" onclick="openNegotiation('Beauty & Skincare Collection',45000)">Negotiate</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Electronics" data-name="Wireless headphones">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Headphones" loading="lazy">
+            </div>
+            <div class="product-info">
+              <div class="product-category">Electronics</div>
+              <h3>Wireless Headphones</h3>
+              <div class="product-location">📍 Lagos, Nigeria</div>
+              <div class="product-bottom">
+                <div class="product-price">₦95,000<small>Asking price</small></div>
+                <button class="negotiate-btn" onclick="openNegotiation('Wireless Headphones',95000)">Negotiate</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Fashion" data-name="Luxury wristwatch">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Wristwatch" loading="lazy">
+            </div>
+            <div class="product-info">
+              <div class="product-category">Fashion</div>
+              <h3>Luxury Wristwatch</h3>
+              <div class="product-location">📍 Port Harcourt, Nigeria</div>
+              <div class="product-bottom">
+                <div class="product-price">₦135,000<small>Asking price</small></div>
+                <button class="negotiate-btn" onclick="openNegotiation('Luxury Wristwatch',135000)">Negotiate</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="empty-state" id="emptyState">
+            <h3>No matching products found.</h3>
+            <p>Try another search or category.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <h2>Discover professional services</h2>
+            <p>Connect with people who can get the job done.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-icon">💻</div>
+            <h3>Technology & IT</h3>
+            <p>Web developers, software engineers, IT support and digital professionals.</p>
+            <a href="#sell" class="service-link">Explore opportunities →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3>Repairs & Maintenance</h3>
+            <p>Electrical technicians, plumbers, mechanics and skilled maintenance experts.</p>
+            <a href="#sell" class="service-link">Explore opportunities →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Creative & Professional</h3>
+            <p>Graphic designers, photographers, consultants, writers and creatives.</p>
+            <a href="#sell" class="service-link">Explore opportunities →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="sell">
+      <div class="container">
+
+        <div class="seller-banner">
+          <div>
+            <div class="eyebrow">Your business deserves more</div>
+            <h2>Have something to sell?</h2>
+            <p>
+              Bring your products and services to NexLi. Connect with
+              customers, showcase your offerings and explore smarter
+              ways to negotiate.
+            </p>
+          </div>
+
+          <button class="btn btn-gold" onclick="showToast('Seller onboarding is coming in our next development phase.')">
+            Become a NexLi seller →
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <h2>How NexLi works</h2>
+            <p>A simpler way to discover, connect and negotiate.</p>
+          </div>
+        </div>
+
+        <div class="how-grid">
+
+          <div class="how-card">
+            <div class="how-number">01</div>
+            <h3>Discover</h3>
+            <p>Explore products and services from different sellers and professionals.</p>
+          </div>
+
+          <div class="how-card">
+            <div class="how-number">02</div>
+            <h3>Connect & negotiate</h3>
+            <p>Contact sellers directly or explore our intelligent bargaining experience.</p>
+          </div>
+
+          <div class="how-card">
+            <div class="how-number">03</div>
+            <h3>Reach an agreement</h3>
+            <p>Discuss terms with the seller and move towards completing your transaction.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#" class="logo" style="color:white;">Nex<span>Li</span></a>
+          <p>
+            A new generation of commerce. Discover more,
+            connect directly and negotiate smarter.
+          </p>
+        </div>
+
+        <div>
+          <h4>Marketplace</h4>
+          <ul>
+            <li><a href="#marketplace">All products</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#services">Services</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>For sellers</h4>
+          <ul>
+            <li><a href="#sell">Start selling</a></li>
+            <li><a href="#sell">Seller benefits</a></li>
+            <li><a href="#sell">Business pages</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#home">About NexLi</a></li>
+            <li><a href="#home">Contact</a></li>
+            <li><a href="#home">Privacy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        <span>© <span id="year"></span> NexLi. All rights reserved.</span>
+        <span>Buy smarter. Sell better.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- NEGOTIATION DEMONSTRATION -->
+
+  <div class="modal-overlay" id="negotiationModal">
+    <div class="chat-modal">
+
+      <div class="chat-header">
+        <div>
+          <strong>✦ NexLi Negotiator</strong>
+          <small>Interactive demonstration</small>
+        </div>
+        <button class="chat-close" onclick="closeNegotiation()">×</button>
+      </div>
+
+      <div class="chat-product" id="chatProduct"></div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+          Hello! Welcome to NexLi. I'm the marketplace negotiation
+          assistant. What price would you like to offer?
+        </div>
+      </div>
+
+      <form class="chat-input-area" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Enter your offer..." autocomplete="off" required>
+        <button class="btn btn-gold" type="submit">Send</button>
+      </form>
+
+      <div class="chat-note">
+        Demonstration only. No real seller pricing rules or agreements are connected.
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentFilter = "All";
+    let selectedProduct = "";
+    let selectedPrice = 0;
+    let toastTimer;
+
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    function setFilter(category, button) {
+      currentFilter = category;
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      if (button) button.classList.add("active");
+
+      filterProducts();
+    }
+
+    function filterCategory(category) {
+      if (category === "Services") {
+        document.getElementById("services").scrollIntoView({behavior:"smooth"});
+        return;
+      }
+
+      currentFilter = category;
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle(
+          "active",
+          btn.textContent.trim() === category
+        );
+      });
+
+      filterProducts();
+
+      document.getElementById("marketplace").scrollIntoView({
+        behavior:"smooth"
+      });
+    }
+
+    function filterProducts() {
+      const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+      const cards = document.querySelectorAll(".product-card");
+      let visible = 0;
+
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const name = card.dataset.name.toLowerCase();
+
+        const categoryMatch =
+          currentFilter === "All" || category === currentFilter;
+
+        const searchMatch = name.includes(search);
+
+        const show = categoryMatch && searchMatch;
+
+        card.style.display = show ? "" : "none";
+
+        if (show) visible++;
+      });
+
+      document.getElementById("emptyState").style.display =
+        visible === 0 ? "block" : "none";
+    }
+
+    function openNegotiation(product, price) {
+      selectedProduct = product;
+      selectedPrice = price;
+
+      document.getElementById("chatProduct").textContent =
+        product + " — Asking price: " + formatNaira(price);
+
+      document.getElementById("chatMessages").innerHTML = `
+        <div class="message bot">
+          Hello! Welcome to NexLi. You're interested in
+          ${escapeText(product)}. The displayed asking price is
+          ${formatNaira(price)}. What price would you like to offer?
+        </div>
+      `;
+
+      document.getElementById("negotiationModal").classList.add("show");
+      document.getElementById("chatInput").focus();
+    }
+
+    function closeNegotiation() {
+      document.getElementById("negotiationModal").classList.remove("show");
+    }
+
+    function formatNaira(amount) {
+      return "₦" + Number(amount).toLocaleString("en-NG");
+    }
+
+    function escapeText(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+      })[char]);
+    }
+
+    function addMessage(text, sender) {
+      const messages = document.getElementById("chatMessages");
+      const bubble = document.createElement("div");
+
+      bubble.className = "message " + sender;
+      bubble.textContent = text;
+
+      messages.appendChild(bubble);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const input = document.getElementById("chatInput");
+      const value = input.value.trim();
+
+      if (!value) return;
+
+      addMessage(value, "user");
+      input.value = "";
+
+      setTimeout(() => {
+        addMessage(
+          "Thank you for your offer. This is currently a visual demonstration. Real seller-defined minimum prices, automated bargaining and seller approval will be implemented through NexLi's secure backend.",
+          "bot"
+        );
+      }, 600);
+    });
+
+    document.getElementById("negotiationModal").addEventListener("click", function(event) {
+      if (event.target === this) closeNegotiation();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
