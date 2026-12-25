@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Listings | NexLi</title>
+  <style>
+    :root {
+      --navy:#081629;
+      --gold:#d9ad43;
+      --background:#f4f6f9;
+      --text:#172438;
+      --muted:#738096;
+      --border:#e5e9ef;
+      --green:#16834b;
+      --red:#bd3535;
+    }
+
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--background); color:var(--text); font-family:Arial,sans-serif; }
+    a { text-decoration:none; color:inherit; }
+
+    header {
+      height:70px; background:var(--navy); color:white; display:flex;
+      justify-content:space-between; align-items:center; padding:0 5%;
+    }
+    .logo { font-size:29px; font-weight:900; letter-spacing:-1px; }
+    .logo span { color:var(--gold); }
+    .back { color:#fff; font-size:14px; }
+
+    main { max-width:1100px; margin:35px auto; padding:0 18px; }
+    h1 { margin:0 0 8px; font-size:30px; }
+    .intro { color:var(--muted); line-height:1.6; margin:0 0 27px; }
+
+    .panel {
+      background:white; border:1px solid var(--border); border-radius:13px;
+      padding:25px; margin-bottom:23px; box-shadow:0 5px 20px #0f233c0a;
+    }
+    .panel h2 { font-size:19px; margin:0 0 20px; }
+
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field { margin-bottom:17px; }
+    label { display:block; font-weight:700; font-size:13px; margin-bottom:8px; }
+    input, select, textarea {
+      width:100%; padding:13px; border:1px solid #d6dce5; border-radius:8px;
+      font:inherit; color:var(--text); background:white;
+    }
+    textarea { min-height:105px; resize:vertical; line-height:1.5; }
+    input:focus, select:focus, textarea:focus {
+      outline:2px solid #e8c76e; border-color:var(--gold);
+    }
+    .hint { color:var(--muted); font-size:11px; line-height:1.5; margin-top:6px; }
+
+    .primary {
+      border:0; background:var(--gold); color:#172438; padding:13px 20px;
+      border-radius:8px; font-weight:800; cursor:pointer;
+    }
+    .primary:disabled { opacity:.6; cursor:wait; }
+
+    .message {
+      display:none; padding:13px; border-radius:8px; margin-bottom:17px;
+      background:#f3f5f8; font-size:13px; line-height:1.5;
+    }
+    .message.success { display:block; color:var(--green); background:#edf7f1; }
+    .message.error { display:block; color:var(--red); background:#fff0f0; }
+
+    .listing {
+      border:1px solid var(--border); border-radius:10px;
+      padding:18px; margin-bottom:13px;
+    }
+    .listing-top {
+      display:flex; justify-content:space-between; align-items:flex-start;
+      gap:15px; margin-bottom:12px;
+    }
+    .listing h3 { margin:0 0 7px; font-size:16px; overflow-wrap:anywhere; }
+    .listing p { color:var(--muted); font-size:13px; line-height:1.6; margin:8px 0; }
+    .tag {
+      display:inline-block; padding:5px 9px; border-radius:20px;
+      font-size:11px; font-weight:700; background:#f1f3f6; color:#586579;
+      text-transform:capitalize;
+    }
+    .active { background:#eaf6ee; color:var(--green); }
+    .inactive { background:#fff1e9; color:#a65321; }
+    .listing-prices { font-size:13px; line-height:1.8; }
+    .listing-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; }
+    .small-button {
+      border:1px solid #d6dce5; background:white; padding:8px 12px;
+      border-radius:7px; font-size:12px; font-weight:700; cursor:pointer;
+    }
+    .delete-button { color:var(--red); border-color:#edcaca; }
+    .empty {
+      text-align:center; padding:30px 15px; border:1px dashed var(--border);
+      border-radius:9px; color:var(--muted); font-size:13px; line-height:1.7;
+    }
+    .store-info { color:var(--muted); font-size:13px; margin-top:-10px; margin-bottom:20px; }
+
+    @media(max-width:600px) {
+      header { padding:0 17px; }
+      main { margin-top:25px; }
+      .grid { grid-template-columns:1fr; gap:0; }
+      .panel { padding:18px; }
+      .listing-top { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Nex<span>Li</span></a>
+    <a class="back" href="seller-dashboard.html">← Seller Dashboard</a>
+  </header>
+
+  <main>
+    <h1>Manage Your Listings</h1>
+    <p class="intro">
+      Publish your products and services, manage your prices and control which
+      listings are visible to customers.
+    </p>
+
+    <section class="panel">
+      <h2>Your Store</h2>
+      <div id="storeInfo" class="store-info">Loading your store information...</div>
+      <div id="pageMessage" class="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Add a New Product or Service</h2>
+
+      <form id="listingForm">
+        <div class="grid">
+          <div class="field">
+            <label for="listingType">Listing type *</label>
+            <select id="listingType" required>
+              <option value="product">Physical product</option>
+              <option value="service">Service</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="listingCategory">Category *</label>
+            <input id="listingCategory" required maxlength="80"
+              placeholder="e.g. Electronics, Fashion, Repairs">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="listingTitle">Product or service name *</label>
+          <input id="listingTitle" required maxlength="150"
+            placeholder="Enter a clear name for your listing">
+        </div>
+
+        <div class="field">
+          <label for="listingDescription">Description *</label>
+          <textarea id="listingDescription" required maxlength="3000"
+            placeholder="Describe what you are selling, its features, condition or service details."></textarea>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="askingPrice">Asking price (₦) *</label>
+            <input id="askingPrice" type="number" min="0.01" step="0.01"
+              required placeholder="e.g. 150000">
+          </div>
+
+          <div class="field">
+            <label for="minimumPrice">Minimum acceptable price (₦) *</label>
+            <input id="minimumPrice" type="number" min="0.01" step="0.01"
+              required placeholder="e.g. 120000">
+          </div>
+        </div>
+
+        <p class="hint">
+          Your minimum acceptable price is a private negotiation limit.
+          Customers will see your asking price, not your minimum price.
+        </p>
+
+        <div class="field" style="margin-top:17px">
+          <label for="imageUrl">Product / service image URL (optional)</label>
+          <input id="imageUrl" type="url" maxlength="1000"
+            placeholder="https://example.com/image.jpg">
+          <div class="hint">
+            For now, provide a publicly accessible image URL. Direct image uploads will be added later.
+          </div>
+        </div>
+
+        <button class="primary" id="publishButton" type="submit">Publish Listing</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Your Published and Unpublished Listings</h2>
+      <div id="listingCount" class="store-info">Loading listings...</div>
+      <div id="listingsContainer">
+        <div class="empty">Loading your listings...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+
+  <script>
+    (() => {
+      const client = window.supabaseClient;
+      const form = document.getElementById("listingForm");
+      const publishButton = document.getElementById("publishButton");
+      const pageMessage = document.getElementById("pageMessage");
+      const listingsContainer = document.getElementById("listingsContainer");
+      const listingCount = document.getElementById("listingCount");
+      const storeInfo = document.getElementById("storeInfo");
+
+      let currentUser = null;
+      let currentStore = null;
+
+      function showMessage(message, type = "error") {
+        pageMessage.textContent = message;
+        pageMessage.className = "message " + type;
+      }
+
+      function formatMoney(value) {
+        return new Intl.NumberFormat("en-NG", {
+          style: "currency",
+          currency: "NGN",
+          maximumFractionDigits: 2
+        }).format(Number(value));
+      }
+
+      function makeElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+
+      async function loadListings() {
+        const { data, error } = await client
+          .from("listings")
+          .select("*")
+          .eq("seller_id", currentUser.id)
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        listingsContainer.replaceChildren();
+        listingCount.textContent = `${data.length} listing(s) found.`;
+
+        if (!data.length) {
+          listingsContainer.appendChild(
+            makeElement("div", "empty",
+              "You haven't added any listings yet. Use the form above to publish your first product or service.")
+          );
+          return;
+        }
+
+        data.forEach(listing => {
+          const card = makeElement("article", "listing");
+          const top = makeElement("div", "listing-top");
+          const details = makeElement("div");
+          const title = makeElement("h3", "", listing.title);
+          const category = makeElement("span", "tag", listing.category || "Uncategorised");
+          const type = makeElement("span", "tag", listing.type);
+          const status = makeElement(
+            "span",
+            "tag " + (listing.active ? "active" : "inactive"),
+            listing.active ? "Active" : "Inactive"
+          );
+
+          details.append(title, category, type);
+          top.append(details, status);
+
+          const description = makeElement("p", "", listing.description);
+          const prices = makeElement("div", "listing-prices");
+          prices.appendChild(makeElement("div", "", "Asking price: " + formatMoney(listing.price)));
+          prices.appendChild(makeElement("div", "", "Your minimum: " + formatMoney(listing.minimum_price)));
+
+          const actions = makeElement("div", "listing-actions");
+
+          const toggleButton = makeElement(
+            "button", "small-button",
+            listing.active ? "Deactivate listing" : "Activate listing"
+          );
+          toggleButton.type = "button";
+          toggleButton.addEventListener("click", () => changeListingStatus(listing));
+
+          const deleteButton = makeElement("button", "small-button delete-button", "Delete listing");
+          deleteButton.type = "button";
+          deleteButton.addEventListener("click", () => deleteListing(listing));
+
+          actions.append(toggleButton, deleteButton);
+          card.append(top, description, prices, actions);
+          listingsContainer.appendChild(card);
+        });
+      }
+
+      async function changeListingStatus(listing) {
+        const newStatus = !listing.active;
+
+        const { error } = await client
+          .from("listings")
+          .update({ active: newStatus })
+          .eq("id", listing.id)
+          .eq("seller_id", currentUser.id);
+
+        if (error) {
+          showMessage(error.message);
+          return;
+        }
+
+        showMessage("Listing status updated successfully.", "success");
+        await loadListings();
+      }
+
+      async function deleteListing(listing) {
+        if (!confirm(`Delete "${listing.title}" permanently?`)) return;
+
+        const { error } = await client
+          .from("listings")
+          .delete()
+          .eq("id", listing.id)
+          .eq("seller_id", currentUser.id);
+
+        if (error) {
+          showMessage(error.message);
+          return;
+        }
+
+        showMessage("Listing deleted successfully.", "success");
+        await loadListings();
+      }
+
+      async function initialize() {
+        if (!client) {
+          throw new Error("Supabase has not initialized. Check your connection file.");
+        }
+
+        const { data: authData, error: authError } = await client.auth.getUser();
+
+        if (authError || !authData.user) {
+          window.location.replace("login.html");
+          return;
+        }
+
+        currentUser = authData.user;
+
+        const { data: profile, error: profileError } = await client
+          .from("profiles")
+          .select("role")
+          .eq("id", currentUser.id)
+          .single();
+
+        if (profileError) throw profileError;
+
+        if (profile.role !== "seller") {
+          window.location.replace("customer-dashboard.html");
+          return;
+        }
+
+        const { data: store, error: storeError } = await client
+          .from("stores")
+          .select("*")
+          .eq("owner_id", currentUser.id)
+          .single();
+
+        if (storeError) {
+          throw new Error("We couldn't find your seller storefront: " + storeError.message);
+        }
+
+        currentStore = store;
+        storeInfo.textContent = `${store.business_name} · ${store.business_type} · ${store.category || "General category"}`;
+
+        await loadListings();
+      }
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const type = document.getElementById("listingType").value;
+        const category = document.getElementById("listingCategory").value.trim();
+        const title = document.getElementById("listingTitle").value.trim();
+        const description = document.getElementById("listingDescription").value.trim();
+        const price = Number(document.getElementById("askingPrice").value);
+        const minimumPrice = Number(document.getElementById("minimumPrice").value);
+        const imageUrl = document.getElementById("imageUrl").value.trim();
+
+        if (!title || !category || !description) {
+          showMessage("Please complete all required fields.");
+          return;
+        }
+
+        if (!Number.isFinite(price) || !Number.isFinite(minimumPrice) ||
+            price <= 0 || minimumPrice <= 0) {
+          showMessage("Please enter valid prices greater than zero.");
+          return;
+        }
+
+        if (minimumPrice > price) {
+          showMessage("Your minimum acceptable price cannot be higher than your asking price.");
+          return;
+        }
+
+        if (imageUrl) {
+          try {
+            const parsedUrl = new URL(imageUrl);
+            if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+              throw new Error("Invalid image URL");
+            }
+          } catch {
+            showMessage("Please enter a valid image URL beginning with https:// or http://.");
+            return;
+          }
+        }
+
+        publishButton.disabled = true;
+        publishButton.textContent = "Publishing...";
+
+        try {
+          const { error } = await client.from("listings").insert({
+            seller_id: currentUser.id,
+            store_id: currentStore.id,
+            type,
+            title,
+            description,
+            category,
+            price,
+            minimum_price: minimumPrice,
+            currency: "NGN",
+            image_url: imageUrl || null,
+            active: true
+          });
+
+          if (error) throw error;
+
+          form.reset();
+          showMessage("Your listing has been published successfully!", "success");
+          await loadListings();
+        } catch (error) {
+          console.error("NexLi listing error:", error);
+          showMessage(error.message || "We couldn't publish your listing.");
+        } finally {
+          publishButton.disabled = false;
+          publishButton.textContent = "Publish Listing";
+        }
+      });
+
+      initialize().catch(error => {
+        console.error("NexLi seller listing page error:", error);
+        showMessage(error.message || "Unable to load your seller account.");
+        listingsContainer.replaceChildren(
+          makeElement("div", "empty", "We couldn't load your seller listings. Please check your account and try again.")
+        );
+      });
+    })();
+  </script>
+</body>
+</html>
