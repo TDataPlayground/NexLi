@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Dashboard | NexLi</title>
+<style>
+:root{--navy:#071629;--navy2:#102744;--gold:#e5b94f;--bg:#f4f6f9;--white:#fff;--muted:#748196;--line:#e5e9ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--navy)}
+header{height:70px;background:var(--navy);color:white;padding:0 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:26px;font-weight:800;color:white;text-decoration:none}.logo span{color:var(--gold)}
+.header-right{display:flex;align-items:center;gap:18px;font-size:13px}
+.header-right a{color:white;text-decoration:none}
+.avatar{width:35px;height:35px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 70px)}
+aside{background:white;border-right:1px solid var(--line);padding:27px 17px}
+.profile{padding:5px 10px 25px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.profile strong{display:block;margin-top:12px}.profile small{color:var(--muted)}
+.menu-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;padding:10px}
+nav a{display:block;padding:13px 12px;border-radius:8px;text-decoration:none;color:#526176;font-size:13px;margin:4px 0}
+nav a.active,nav a:hover{background:#fff7e5;color:#8a6518;font-weight:700}
+main{padding:32px 4%;max-width:1450px;width:100%;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+h1{font-size:26px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted)}
+.primary{background:var(--gold);color:var(--navy);border:0;padding:12px 17px;border-radius:8px;font-weight:700;text-decoration:none;font-size:13px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.stat,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}
+.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:26px;margin-top:10px}
+.section-title{font-size:17px;margin:28px 0 14px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.quick a{display:block;background:white;border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--navy)}
+.quick a:hover{border-color:var(--gold)}
+.quick .emoji{font-size:25px}.quick strong{display:block;margin:12px 0 6px}.quick small{color:var(--muted);line-height:1.5}
+.activity{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.activity-row{display:flex;justify-content:space-between;gap:15px;padding:17px 20px;border-bottom:1px solid var(--line);font-size:13px}
+.activity-row:last-child{border:0}
+.status{font-size:11px;font-weight:700;padding:6px 9px;border-radius:20px;background:#fff5dc;color:#886416;white-space:nowrap}
+.empty{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px 15px}.profile,.menu-label{display:none}nav{display:flex;overflow:auto;gap:5px}nav a{white-space:nowrap}.stats{grid-template-columns:1fr 1fr}.quick{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){main{padding:23px 15px}.welcome{align-items:flex-start;flex-direction:column}.stats,.quick{grid-template-columns:1fr 1fr}.stat{padding:15px}.stat strong{font-size:22px}.activity-row{padding:14px;flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Nex<span>Li</span></a>
+  <div class="header-right">
+    <a href="index.html">Marketplace</a>
+    <span>Customer account</span>
+    <div class="avatar">C</div>
+  </div>
+</header>
+
+<div class="layout">
+<aside>
+  <div class="profile">
+    <div class="avatar">C</div>
+    <strong>Customer account</strong>
+    <small>Welcome to NexLi</small>
+  </div>
+  <div class="menu-label">CUSTOMER MENU</div>
+  <nav>
+    <a class="active" href="customer-dashboard.html">▦ Overview</a>
+    <a href="#activity">◷ My activity</a>
+    <a href="#offers">◇ My offers</a>
+    <a href="#saved">♡ Saved items</a>
+    <a href="#account">⚙ Account settings</a>
+    <a href="index.html">⌕ Explore marketplace</a>
+  </nav>
+</aside>
+
+<main>
+  <div class="welcome">
+    <div>
+      <h1>Welcome to your dashboard!</h1>
+      <div class="sub">Discover products, find services and get better deals on NexLi.</div>
+    </div>
+    <a class="primary" href="index.html">Explore marketplace →</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>My enquiries</small><strong>0</strong></div>
+    <div class="stat"><small>Active offers</small><strong>0</strong></div>
+    <div class="stat"><small>Saved items</small><strong>0</strong></div>
+  </div>
+
+  <h2 class="section-title">What would you like to do?</h2>
+  <div class="quick">
+    <a href="index.html"><div class="emoji">🛍️</div><strong>Shop products</strong><small>Explore goods from different sellers.</small></a>
+    <a href="index.html#services"><div class="emoji">🧰</div><strong>Find services</strong><small>Discover professionals and service providers.</small></a>
+    <a href="#offers"><div class="emoji">🤝</div><strong>Negotiate a deal</strong><small>Make offers and seek a better price.</small></a>
+  </div>
+
+  <h2 class="section-title" id="activity">Recent activity</h2>
+  <div class="activity">
+    <div class="empty">
+      <div style="font-size:30px">📭</div>
+      <strong>No activity yet</strong><br>
+      Your enquiries and marketplace activity will appear here once you start using NexLi.
+      <br><br>
+      <a class="primary" href="index.html">Start exploring</a>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="offers">My offers</h2>
+  <div class="card empty">You haven't made any offers yet. Offers and negotiation history will appear here.</div>
+
+  <h2 class="section-title" id="saved">Saved items</h2>
+  <div class="card empty">Your favourite products and services will appear here when you save them.</div>
+
+  <h2 class="section-title" id="account">Account settings</h2>
+  <div class="card">
+    <strong>Customer account</strong>
+    <p class="sub">Your profile details, contact preferences and account security settings will be managed here.</p>
+    <p class="sub">Profile editing will be enabled when account authentication is connected.</p>
+  </div>
+</main>
+</div>
+<footer>© 2026 NexLi Marketplace. Built for better buying and selling.</footer>
+</body>
+</html>
