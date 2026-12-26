@@ -2,402 +2,586 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore Products & Services | NexLi</title>
-  <meta name="description" content="Discover products and services from independent sellers on NexLi.">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/supabase.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover products and services from independent sellers on NexLi.">
+<title>Explore Products & Services | NexLi</title>
 
-  <style>
-    :root {
-      --navy: #071a35;
-      --navy-light: #102b50;
-      --gold: #d9a928;
-      --gold-light: #f0ca68;
-      --white: #ffffff;
-      --muted: #667085;
-      --background: #f5f7fb;
-      --border: #e5e9f0;
-      --green: #16834a;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    * { box-sizing: border-box; }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
-      color: #172033;
-    }
+<style>
+:root {
+  --navy: #081629;
+  --navy-light: #112642;
+  --gold: #d9ad43;
+  --gold-light: #fff5dc;
+  --white: #ffffff;
+  --muted: #778398;
+  --background: #f4f6f9;
+  --border: #e5e9ef;
+  --green: #16834b;
+  --red: #bd4545;
+  --shadow: 0 8px 28px rgba(15,35,60,.07);
+}
 
-    a { text-decoration: none; }
+* { box-sizing: border-box; }
 
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 17px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+body {
+  margin: 0;
+  font-family: "DM Sans", Arial, sans-serif;
+  background: var(--background);
+  color: #172438;
+}
 
-    .logo {
-      font-size: 27px;
-      font-weight: 900;
-      color: white;
-      letter-spacing: -1px;
-    }
+a { text-decoration: none; color: inherit; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
 
-    .logo span { color: var(--gold); }
+header {
+  background: var(--navy);
+  color: white;
+  padding: 0 6%;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
+.logo {
+  font-family: Manrope, sans-serif;
+  font-size: 29px;
+  font-weight: 900;
+  color: white;
+  letter-spacing: -1.5px;
+}
 
-    .nav-links a {
-      color: white;
-      font-size: 14px;
-    }
+.logo span { color: var(--gold); }
 
-    .nav-links a:hover { color: var(--gold-light); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
 
-    .nav-button {
-      background: var(--gold);
-      color: var(--navy) !important;
-      padding: 11px 17px;
-      border-radius: 6px;
-      font-weight: bold;
-    }
+.nav-links a {
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
 
-    .hero {
-      background: linear-gradient(120deg, #071a35, #173c68);
-      color: white;
-      padding: 65px 6% 75px;
-      text-align: center;
-    }
+.nav-links a:hover { color: var(--gold); }
 
-    .hero h1 {
-      font-size: clamp(30px, 5vw, 47px);
-      margin: 0 0 14px;
-    }
+.nav-button {
+  background: var(--gold);
+  color: var(--navy) !important;
+  padding: 11px 17px;
+  border-radius: 7px;
+  font-weight: 800 !important;
+}
 
-    .hero p {
-      color: #d4deec;
-      font-size: 16px;
-      line-height: 1.7;
-      max-width: 620px;
-      margin: 0 auto;
-    }
+.nav-button:hover { background: #edc45e; }
 
-    .search-area {
-      max-width: 850px;
-      margin: 28px auto 0;
-      display: flex;
-      gap: 10px;
-      background: white;
-      padding: 8px;
-      border-radius: 9px;
-    }
+.hero {
+  background:
+    linear-gradient(110deg, rgba(7,22,41,.97), rgba(17,49,84,.90)),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 75px 6% 85px;
+  text-align: center;
+}
 
-    .search-area input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      padding: 13px;
-      font-size: 15px;
-    }
+.hero h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(30px,5vw,49px);
+  letter-spacing: -1.5px;
+  margin: 0 0 15px;
+}
 
-    .search-area button {
-      border: none;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 0 24px;
-      border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.hero p {
+  color: #d4deec;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 630px;
+  margin: 0 auto;
+}
 
-    main {
-      max-width: 1250px;
-      margin: 0 auto;
-      padding: 42px 22px 75px;
-    }
+.search-area {
+  max-width: 850px;
+  margin: 30px auto 0;
+  display: flex;
+  gap: 9px;
+  background: white;
+  padding: 7px;
+  border-radius: 9px;
+}
 
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
+.search-area input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 13px;
+  font-size: 14px;
+  color: #172438;
+}
 
-    .section-heading h2 {
-      margin: 0 0 7px;
-      color: var(--navy);
-      font-size: 27px;
-    }
+.search-area button {
+  border: none;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0 25px;
+  border-radius: 6px;
+  font-weight: 800;
+}
 
-    .section-heading p {
-      color: var(--muted);
-      margin: 0;
-      font-size: 14px;
-    }
+.search-area button:hover { background: #edc45e; }
 
-    .filters {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-bottom: 25px;
-    }
+main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 43px 22px 75px;
+}
 
-    .filter-btn {
-      padding: 10px 17px;
-      border: 1px solid var(--border);
-      background: white;
-      color: #475467;
-      border-radius: 30px;
-      cursor: pointer;
-      font-weight: 600;
-    }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
 
-    .filter-btn.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: white;
-    }
+.section-heading h2 {
+  font-family: Manrope, sans-serif;
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-size: 26px;
+  letter-spacing: -.5px;
+}
 
-    .results-count {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 17px;
-    }
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 13px;
+}
 
-    .listing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 23px;
-    }
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
 
-    .listing-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: transform .2s, box-shadow .2s;
-    }
+.filter-btn {
+  padding: 10px 17px;
+  border: 1px solid var(--border);
+  background: white;
+  color: #475467;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
 
-    .listing-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(7, 26, 53, .09);
-    }
+.filter-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
 
-    .listing-image {
-      height: 210px;
-      background: #e9edf3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: #8591a3;
-      font-size: 42px;
-    }
+.results-count {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 17px;
+}
 
-    .listing-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 23px;
+}
 
-    .listing-content { padding: 19px; }
+.listing-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
 
-    .listing-tags {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+.listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
 
-    .tag {
-      font-size: 11px;
-      padding: 5px 9px;
-      border-radius: 20px;
-      background: #eef2f7;
-      color: #475467;
-      font-weight: bold;
-      text-transform: capitalize;
-    }
+.listing-image {
+  height: 215px;
+  background: #e9edf3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #8591a3;
+  font-size: 42px;
+}
 
-    .tag.product {
-      background: #e8f2ff;
-      color: #1b5795;
-    }
+.listing-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-    .tag.service {
-      background: #f2eaff;
-      color: #7041a0;
-    }
+.listing-content { padding: 19px; }
 
-    .listing-content h3 {
-      font-size: 18px;
-      color: var(--navy);
-      margin: 0 0 9px;
-      line-height: 1.4;
-    }
+.listing-tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
 
-    .listing-description {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      min-height: 42px;
-      margin: 0 0 13px;
-    }
+.tag {
+  font-size: 10px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #eef2f7;
+  color: #475467;
+  font-weight: 800;
+  text-transform: capitalize;
+}
 
-    .store-name {
-      font-size: 12px;
-      color: #667085;
-      margin-bottom: 14px;
-    }
+.tag.product {
+  background: #e8f2ff;
+  color: #1b5795;
+}
 
-    .price {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
+.tag.service {
+  background: #f2eaff;
+  color: #7041a0;
+}
 
-    .view-button {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 12px;
-      border: none;
-      border-radius: 6px;
-      background: var(--navy);
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.listing-content h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 17px;
+  color: var(--navy);
+  margin: 0 0 9px;
+  line-height: 1.4;
+}
 
-    .view-button:hover { background: var(--navy-light); }
+.listing-description {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  min-height: 42px;
+  margin: 0 0 13px;
+}
 
-    .message {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 35px 20px;
-      text-align: center;
-      color: var(--muted);
-      grid-column: 1 / -1;
-      line-height: 1.7;
-    }
+.store-name {
+  font-size: 11px;
+  color: #667085;
+  margin-bottom: 14px;
+}
 
-    .message h3 {
-      color: var(--navy);
-      margin-top: 0;
-    }
+.price {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 15px;
+}
 
-    .loading {
-      text-align: center;
-      padding: 55px 20px;
-      color: var(--muted);
-      grid-column: 1 / -1;
-    }
+.view-button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: var(--navy);
+  color: white;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
 
-    .spinner {
-      width: 30px;
-      height: 30px;
-      border: 3px solid #e4e8ef;
-      border-top-color: var(--gold);
-      border-radius: 50%;
-      animation: spin .8s linear infinite;
-      margin: 0 auto 13px;
-    }
+.view-button:hover { background: var(--navy-light); }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+.message {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--muted);
+  grid-column: 1 / -1;
+  line-height: 1.7;
+}
 
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 15, 31, .72);
-      z-index: 100;
-      padding: 20px;
-      align-items: center;
-      justify-content: center;
-    }
+.message h3 {
+  color: var(--navy);
+  margin-top: 0;
+}
 
-    .modal.show { display: flex; }
+.loading {
+  text-align: center;
+  padding: 55px 20px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
 
-    .modal-content {
-      background: white;
-      width: 100%;
-      max-width: 570px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 13px;
-      padding: 27px;
-      position: relative;
-    }
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e4e8ef;
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 13px;
+}
 
-    .close-modal {
-      position: absolute;
-      right: 17px;
-      top: 13px;
-      background: none;
-      border: none;
-      font-size: 27px;
-      cursor: pointer;
-      color: #667085;
-    }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-    .modal-content h2 {
-      color: var(--navy);
-      margin: 0 35px 15px 0;
-    }
+/* Listing details and offer modal */
 
-    .modal-content p {
-      color: #667085;
-      line-height: 1.7;
-      font-size: 14px;
-    }
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4,15,31,.75);
+  z-index: 100;
+  padding: 18px;
+  align-items: center;
+  justify-content: center;
+}
 
-    .modal-price {
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 17px 0;
-    }
+.modal.show { display: flex; }
 
-    footer {
-      background: var(--navy);
-      color: #d4deec;
-      text-align: center;
-      padding: 28px 15px;
-      font-size: 13px;
-    }
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 13px;
+  padding: 28px;
+  position: relative;
+}
 
-    @media (max-width: 850px) {
-      .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+.close-modal {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #667085;
+  z-index: 2;
+}
 
-    @media (max-width: 580px) {
-      header { padding: 16px 5%; }
-      .nav-links { gap: 13px; }
-      .hero { padding: 48px 5%; }
-      .search-area { flex-direction: column; }
-      .search-area button { padding: 13px; }
-      main { padding: 32px 15px 55px; }
-      .listing-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+.modal-content h2 {
+  font-family: Manrope, sans-serif;
+  color: var(--navy);
+  margin: 0 35px 15px 0;
+  font-size: 23px;
+}
+
+.modal-content p {
+  color: #667085;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.modal-image {
+  width: 100%;
+  max-height: 245px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 17px;
+}
+
+.modal-price {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 17px 0;
+}
+
+.modal-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 22px 0;
+}
+
+.offer-heading {
+  font-family: Manrope, sans-serif;
+  color: var(--navy);
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.offer-intro {
+  font-size: 12px !important;
+  color: var(--muted);
+  margin: 0 0 17px;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+  display: block;
+  color: #344054;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #dce2e9;
+  border-radius: 7px;
+  background: white;
+  color: var(--navy);
+  outline: none;
+  font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217,173,67,.13);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.offer-submit {
+  width: 100%;
+  border: none;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 14px;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.offer-submit:hover { background: #edc45e; }
+
+.offer-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.form-notice {
+  display: none;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 13px 0;
+}
+
+.form-notice.error {
+  display: block;
+  background: #fff0f0;
+  color: #a52d2d;
+  border: 1px solid #f1caca;
+}
+
+.form-notice.success {
+  display: block;
+  background: #edf8f1;
+  color: #176a3b;
+  border: 1px solid #c7e8d2;
+}
+
+.signin-box {
+  background: #f7f8fa;
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 9px;
+  margin-top: 16px;
+}
+
+.signin-box p {
+  margin-top: 0;
+  font-size: 12px;
+}
+
+.signin-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.signin-actions a {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.signin-actions a.secondary {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--navy);
+}
+
+footer {
+  background: var(--navy);
+  color: #d4deec;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media(max-width:900px) {
+  .listing-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:580px) {
+  header {
+    padding: 14px 5%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-links { gap: 15px; }
+  .nav-links a { font-size: 12px; }
+
+  .hero { padding: 49px 5% 55px; }
+
+  .search-area { flex-direction: column; }
+  .search-area button { padding: 13px; }
+
+  main { padding: 32px 15px 55px; }
+
+  .listing-grid { grid-template-columns: 1fr; }
+
+  .modal-content { padding: 23px 18px; }
+}
+</style>
 </head>
 
 <body>
@@ -405,7 +589,7 @@
 <header>
   <a href="index.html" class="logo">Nex<span>Li</span></a>
 
-  <nav class="nav-links">
+  <nav class="nav-links" id="navigation">
     <a href="index.html">Home</a>
     <a href="marketplace.html">Marketplace</a>
     <a href="login.html">Sign In</a>
@@ -415,15 +599,16 @@
 
 <section class="hero">
   <h1>Discover. Compare. Negotiate.</h1>
-  <p>Explore products and services from independent sellers and service providers on NexLi.</p>
+  <p>Find products and services from independent sellers and service providers. See something you like? Make an offer that works for you.</p>
 
   <div class="search-area">
     <input id="searchInput" type="search" placeholder="Search products, services or categories...">
-    <button id="searchButton">Search</button>
+    <button id="searchButton" type="button">Search</button>
   </div>
 </section>
 
 <main>
+
   <div class="section-heading">
     <div>
       <h2>Explore the Marketplace</h2>
@@ -432,9 +617,9 @@
   </div>
 
   <div class="filters">
-    <button class="filter-btn active" data-filter="all">All Listings</button>
-    <button class="filter-btn" data-filter="product">Products</button>
-    <button class="filter-btn" data-filter="service">Services</button>
+    <button class="filter-btn active" data-filter="all" type="button">All Listings</button>
+    <button class="filter-btn" data-filter="product" type="button">Products</button>
+    <button class="filter-btn" data-filter="service" type="button">Services</button>
   </div>
 
   <div class="results-count" id="resultsCount">Loading listings...</div>
@@ -445,11 +630,12 @@
       Loading marketplace...
     </div>
   </div>
+
 </main>
 
-<div class="modal" id="listingModal">
+<div class="modal" id="listingModal" aria-hidden="true">
   <div class="modal-content">
-    <button class="close-modal" id="closeModal">&times;</button>
+    <button class="close-modal" id="closeModal" type="button" aria-label="Close">&times;</button>
     <div id="modalDetails"></div>
   </div>
 </div>
@@ -460,249 +646,568 @@
 </footer>
 
 <script>
-  const client = window.supabaseClient;
+const client = window.supabaseClient;
 
-  const grid = document.getElementById("listingGrid");
-  const count = document.getElementById("resultsCount");
-  const searchInput = document.getElementById("searchInput");
-  const modal = document.getElementById("listingModal");
-  const modalDetails = document.getElementById("modalDetails");
+const grid = document.getElementById("listingGrid");
+const count = document.getElementById("resultsCount");
+const searchInput = document.getElementById("searchInput");
+const modal = document.getElementById("listingModal");
+const modalDetails = document.getElementById("modalDetails");
 
-  let allListings = [];
-  let currentFilter = "all";
+let allListings = [];
+let currentFilter = "all";
+let currentUser = null;
+let currentProfile = null;
+let currentListing = null;
+let submittingOffer = false;
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[char]);
+const urlParams = new URLSearchParams(window.location.search);
+
+const initialSearch = urlParams.get("search") || "";
+const initialType = urlParams.get("type") || "all";
+const initialCategory = urlParams.get("category") || "";
+const initialListing = urlParams.get("listing") || "";
+
+searchInput.value = initialSearch;
+
+if (["all", "product", "service"].includes(initialType)) {
+  currentFilter = initialType;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function formatPrice(price, currency) {
+  const amount = Number(price);
+
+  if (!Number.isFinite(amount)) return "Price unavailable";
+
+  try {
+    return new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: currency || "NGN",
+      maximumFractionDigits: 2
+    }).format(amount);
+  } catch {
+    return (currency || "NGN") + " " + amount.toLocaleString();
+  }
+}
+
+function validImageURL(url) {
+  if (!url) return false;
+
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function getStoreName(listing) {
+  if (Array.isArray(listing.stores)) {
+    return listing.stores[0]?.business_name || "NexLi Seller";
   }
 
-  function formatPrice(price, currency) {
-    const amount = Number(price);
-    if (!Number.isFinite(amount)) return "Price unavailable";
+  return listing.stores?.business_name || "NexLi Seller";
+}
 
-    try {
-      return new Intl.NumberFormat("en-NG", {
-        style: "currency",
-        currency: currency || "NGN",
-        maximumFractionDigits: 2
-      }).format(amount);
-    } catch {
-      return (currency || "NGN") + " " + amount.toLocaleString();
-    }
+function showModal() {
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  currentListing = null;
+}
+
+function showOfferNotice(message, type) {
+  const notice = document.getElementById("offerNotice");
+
+  if (!notice) return;
+
+  notice.textContent = message;
+  notice.className = "form-notice " + type;
+}
+
+async function loadCurrentUser() {
+  if (!client) return;
+
+  const { data, error } = await client.auth.getUser();
+
+  if (error || !data.user) {
+    currentUser = null;
+    currentProfile = null;
+    return;
   }
 
-  function validImageURL(url) {
-    if (!url) return false;
-    try {
-      const parsed = new URL(url);
-      return parsed.protocol === "https:" || parsed.protocol === "http:";
-    } catch {
-      return false;
-    }
+  currentUser = data.user;
+
+  const { data: profile, error: profileError } = await client
+    .from("profiles")
+    .select("full_name,email,role")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (profileError) {
+    console.error("Profile loading error:", profileError);
+    currentProfile = null;
+    return;
   }
 
-  function getStoreName(listing) {
-    if (Array.isArray(listing.stores)) {
-      return listing.stores[0]?.business_name || "NexLi Seller";
-    }
+  currentProfile = profile;
+}
 
-    return listing.stores?.business_name || "NexLi Seller";
+async function updateNavigation() {
+  const navigation = document.getElementById("navigation");
+
+  if (!currentUser || !currentProfile) {
+    navigation.innerHTML = `
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="login.html">Sign In</a>
+      <a href="account.html" class="nav-button">Join NexLi</a>
+    `;
+    return;
   }
 
-  function renderListings() {
-    const search = searchInput.value.trim().toLowerCase();
+  const dashboardLink = currentProfile.role === "seller"
+    ? "seller-dashboard.html"
+    : "customer-dashboard.html";
 
-    const filtered = allListings.filter(listing => {
-      const matchesType =
-        currentFilter === "all" || listing.type === currentFilter;
+  const dashboardText = currentProfile.role === "seller"
+    ? "Seller Dashboard"
+    : "My Account";
 
-      const storeName = getStoreName(listing);
+  navigation.innerHTML = `
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="${dashboardLink}">${dashboardText}</a>
+    <a href="#" id="navLogout" class="nav-button">Sign Out</a>
+  `;
 
-      const searchableText = [
-        listing.title,
-        listing.description,
-        listing.category,
-        listing.type,
-        storeName
-      ].join(" ").toLowerCase();
+  document.getElementById("navLogout").addEventListener("click", async event => {
+    event.preventDefault();
 
-      return matchesType && searchableText.includes(search);
-    });
+    const { error } = await client.auth.signOut();
 
-    count.textContent =
-      filtered.length + (filtered.length === 1 ? " listing found" : " listings found");
-
-    if (!filtered.length) {
-      grid.innerHTML = `
-        <div class="message">
-          <h3>No listings found</h3>
-          <p>Try another search term or choose a different category.</p>
-        </div>`;
+    if (error) {
+      alert("We couldn't sign you out. Please try again.");
       return;
     }
 
-    grid.innerHTML = filtered.map(listing => {
-      const image = validImageURL(listing.image_url)
-        ? `<img src="${escapeHTML(listing.image_url)}" alt="${escapeHTML(listing.title)}" loading="lazy">`
-        : "🛍️";
+    window.location.reload();
+  });
+}
 
-      const type = listing.type === "service" ? "service" : "product";
+function renderListings() {
+  const search = searchInput.value.trim().toLowerCase();
 
-      return `
-        <article class="listing-card">
-          <div class="listing-image">${image}</div>
+  const filtered = allListings.filter(listing => {
+    const matchesType =
+      currentFilter === "all" || listing.type === currentFilter;
 
-          <div class="listing-content">
-            <div class="listing-tags">
-              <span class="tag ${type}">${escapeHTML(type)}</span>
-              <span class="tag">${escapeHTML(listing.category || "General")}</span>
-            </div>
+    const storeName = getStoreName(listing);
 
-            <h3>${escapeHTML(listing.title)}</h3>
+    const searchableText = [
+      listing.title,
+      listing.description,
+      listing.category,
+      listing.type,
+      storeName
+    ].join(" ").toLowerCase();
 
-            <p class="listing-description">
-              ${escapeHTML(listing.description || "Contact the seller for more information.")}
-            </p>
+    const matchesSearch = searchableText.includes(search);
 
-            <div class="store-name">
-              Store: ${escapeHTML(getStoreName(listing))}
-            </div>
+    const matchesCategory = !initialCategory ||
+      String(listing.category || "").toLowerCase() === initialCategory.toLowerCase();
 
-            <div class="price">
-              ${escapeHTML(formatPrice(listing.price, listing.currency))}
-            </div>
+    return matchesType && matchesSearch && matchesCategory;
+  });
 
-            <button class="view-button" data-listing-id="${escapeHTML(listing.id)}">
-              View Details
-            </button>
-          </div>
-        </article>`;
-    }).join("");
+  count.textContent =
+    filtered.length + (filtered.length === 1 ? " listing found" : " listings found");
 
-    grid.querySelectorAll("[data-listing-id]").forEach(button => {
-      button.addEventListener("click", () => {
-        openListing(button.dataset.listingId);
-      });
-    });
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="message">
+        <h3>No listings found</h3>
+        <p>Try another search term or choose a different category.</p>
+      </div>`;
+    return;
   }
 
-  function openListing(id) {
-    const listing = allListings.find(item => String(item.id) === String(id));
-    if (!listing) return;
-
+  grid.innerHTML = filtered.map(listing => {
     const image = validImageURL(listing.image_url)
-      ? `<img src="${escapeHTML(listing.image_url)}" alt="${escapeHTML(listing.title)}" style="width:100%;max-height:230px;object-fit:cover;border-radius:9px;margin-bottom:17px;">`
-      : "";
+      ? `<img src="${escapeHTML(listing.image_url)}" alt="${escapeHTML(listing.title)}" loading="lazy">`
+      : "🛍️";
 
-    modalDetails.innerHTML = `
-      ${image}
-      <h2>${escapeHTML(listing.title)}</h2>
+    const type = listing.type === "service" ? "service" : "product";
 
-      <div class="listing-tags">
-        <span class="tag ${listing.type === "service" ? "service" : "product"}">
-          ${escapeHTML(listing.type)}
-        </span>
-        <span class="tag">${escapeHTML(listing.category || "General")}</span>
+    return `
+      <article class="listing-card">
+        <div class="listing-image">${image}</div>
+
+        <div class="listing-content">
+          <div class="listing-tags">
+            <span class="tag ${type}">${escapeHTML(type)}</span>
+            <span class="tag">${escapeHTML(listing.category || "General")}</span>
+          </div>
+
+          <h3>${escapeHTML(listing.title)}</h3>
+
+          <p class="listing-description">
+            ${escapeHTML(listing.description || "Contact the seller for more information.")}
+          </p>
+
+          <div class="store-name">
+            Store: ${escapeHTML(getStoreName(listing))}
+          </div>
+
+          <div class="price">
+            ${escapeHTML(formatPrice(listing.price, listing.currency))}
+          </div>
+
+          <button class="view-button" data-listing-id="${escapeHTML(listing.id)}" type="button">
+            View Details
+          </button>
+        </div>
+      </article>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-listing-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      openListing(button.dataset.listingId);
+    });
+  });
+}
+
+async function openListing(id) {
+  const listing = allListings.find(item => String(item.id) === String(id));
+
+  if (!listing) return;
+
+  currentListing = listing;
+
+  const image = validImageURL(listing.image_url)
+    ? `<img src="${escapeHTML(listing.image_url)}" alt="${escapeHTML(listing.title)}" class="modal-image">`
+    : "";
+
+  const price = formatPrice(listing.price, listing.currency);
+
+  let offerSection = "";
+
+  if (!currentUser) {
+    offerSection = `
+      <div class="signin-box">
+        <p><strong>Ready to make an offer?</strong></p>
+        <p>Sign in to your NexLi customer account to submit the amount you're willing to pay.</p>
+        <div class="signin-actions">
+          <a href="login.html">Sign In</a>
+          <a href="account.html" class="secondary">Create Account</a>
+        </div>
+      </div>`;
+  } else if (!currentProfile) {
+    offerSection = `
+      <div class="form-notice error">
+        We couldn't verify your account type. Please refresh the page and try again.
+      </div>`;
+  } else if (currentProfile.role !== "customer") {
+    offerSection = `
+      <div class="signin-box">
+        <p><strong>Customer offers are for buyer accounts.</strong></p>
+        <p>You are currently signed in with a seller account. Sign in with a customer account to make an offer.</p>
+      </div>`;
+  } else if (String(listing.seller_id) === String(currentUser.id)) {
+    offerSection = `
+      <div class="signin-box">
+        <p><strong>This is your listing.</strong></p>
+        <p>You cannot submit a customer offer on your own listing.</p>
+      </div>`;
+  } else {
+    offerSection = `
+      <hr class="modal-divider">
+
+      <h3 class="offer-heading">Make an Offer</h3>
+      <p class="offer-intro">
+        Enter the amount you're willing to pay. Your offer will be sent to the seller for review.
+      </p>
+
+      <form id="offerForm">
+        <div class="form-group">
+          <label for="offeredPrice">Your Offer (${escapeHTML(listing.currency || "NGN")})</label>
+          <input
+            type="number"
+            id="offeredPrice"
+            name="offeredPrice"
+            min="0.01"
+            step="0.01"
+            placeholder="Enter your offer"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="offerMessage">Message to the Seller (Optional)</label>
+          <textarea
+            id="offerMessage"
+            name="message"
+            maxlength="1000"
+            placeholder="Introduce yourself or explain your offer..."
+          ></textarea>
+        </div>
+
+        <div id="offerNotice" class="form-notice"></div>
+
+        <button type="submit" class="offer-submit" id="offerSubmit">
+          Submit My Offer
+        </button>
+      </form>
+    `;
+  }
+
+  modalDetails.innerHTML = `
+    ${image}
+
+    <h2>${escapeHTML(listing.title)}</h2>
+
+    <div class="listing-tags">
+      <span class="tag ${listing.type === "service" ? "service" : "product"}">
+        ${escapeHTML(listing.type)}
+      </span>
+      <span class="tag">${escapeHTML(listing.category || "General")}</span>
+    </div>
+
+    <div class="modal-price">${escapeHTML(price)}</div>
+
+    <p>${escapeHTML(listing.description || "No additional description provided.")}</p>
+
+    <p><strong>Seller / Store:</strong> ${escapeHTML(getStoreName(listing))}</p>
+    <p><strong>Listing type:</strong> ${escapeHTML(listing.type)}</p>
+
+    ${offerSection}
+  `;
+
+  showModal();
+
+  const offerForm = document.getElementById("offerForm");
+
+  if (offerForm) {
+    offerForm.addEventListener("submit", submitOffer);
+  }
+}
+
+async function submitOffer(event) {
+  event.preventDefault();
+
+  if (submittingOffer) return;
+
+  if (!currentListing || !currentUser || currentProfile?.role !== "customer") {
+    showOfferNotice("Please sign in with a customer account before submitting an offer.", "error");
+    return;
+  }
+
+  const priceInput = document.getElementById("offeredPrice");
+  const messageInput = document.getElementById("offerMessage");
+  const submitButton = document.getElementById("offerSubmit");
+
+  const offeredPrice = Number(priceInput.value);
+  const message = messageInput.value.trim();
+
+  if (!Number.isFinite(offeredPrice) || offeredPrice <= 0) {
+    showOfferNotice("Please enter a valid offer greater than zero.", "error");
+    return;
+  }
+
+  if (message.length > 1000) {
+    showOfferNotice("Your message must not exceed 1,000 characters.", "error");
+    return;
+  }
+
+  if (String(currentListing.seller_id) === String(currentUser.id)) {
+    showOfferNotice("You cannot make an offer on your own listing.", "error");
+    return;
+  }
+
+  submittingOffer = true;
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting Offer...";
+
+  try {
+    const { data, error } = await client
+      .from("offers")
+      .insert({
+        listing_id: currentListing.id,
+        customer_id: currentUser.id,
+        offered_price: offeredPrice,
+        message: message || null,
+        status: "pending"
+      })
+      .select("id")
+      .single();
+
+    if (error) {
+      console.error("Offer submission error:", error);
+
+      if (error.code === "42501" || error.code === "PGRST301") {
+        showOfferNotice(
+          "Your offer could not be submitted because your account does not have permission. Please sign in again and try once more.",
+          "error"
+        );
+      } else {
+        showOfferNotice(
+          error.message || "Something went wrong while submitting your offer. Please try again.",
+          "error"
+        );
+      }
+
+      return;
+    }
+
+    const offerForm = document.getElementById("offerForm");
+
+    offerForm.innerHTML = `
+      <div class="form-notice success" style="display:block;">
+        <strong>Your offer has been submitted successfully!</strong>
+        <p style="margin-bottom:0;">
+          Your offer has been recorded and is now awaiting the seller's response.
+          You can return to the marketplace or visit your customer dashboard.
+        </p>
       </div>
 
-      <div class="modal-price">
-        ${escapeHTML(formatPrice(listing.price, listing.currency))}
-      </div>
-
-      <p>${escapeHTML(listing.description || "No additional description provided.")}</p>
-
-      <p><strong>Seller / Store:</strong> ${escapeHTML(getStoreName(listing))}</p>
-
-      <p><strong>Listing type:</strong> ${escapeHTML(listing.type)}</p>
-
-      <p>Interested in this listing? Sign in to NexLi to continue towards contacting the seller and making an offer.</p>
-
-      <a href="login.html" class="view-button" style="text-decoration:none;">
-        Sign In to Continue
+      <a href="customer-dashboard.html" class="view-button" style="text-decoration:none;margin-top:15px;">
+        Go to My Dashboard
       </a>
     `;
 
-    modal.classList.add("show");
+  } catch (error) {
+    console.error("Unexpected offer error:", error);
+
+    showOfferNotice(
+      "An unexpected error occurred. Please refresh the page and try again.",
+      "error"
+    );
+  } finally {
+    submittingOffer = false;
+
+    const button = document.getElementById("offerSubmit");
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Submit My Offer";
+    }
+  }
+}
+
+async function loadListings() {
+  if (!client) {
+    grid.innerHTML = `
+      <div class="message">
+        <h3>Connection problem</h3>
+        <p>NexLi could not initialise its database connection. Please refresh the page.</p>
+      </div>`;
+    count.textContent = "Unable to load listings";
+    return;
   }
 
-  async function loadListings() {
-    if (!client) {
-      grid.innerHTML = `
-        <div class="message">
-          <h3>Connection problem</h3>
-          <p>NexLi could not initialise its database connection. Please refresh the page.</p>
-        </div>`;
-      count.textContent = "Unable to load listings";
-      return;
-    }
+  const { data, error } = await client
+    .from("listings")
+    .select(`
+      id,
+      seller_id,
+      title,
+      description,
+      category,
+      type,
+      price,
+      currency,
+      image_url,
+      created_at,
+      stores (
+        business_name
+      )
+    `)
+    .eq("active", true)
+    .order("created_at", { ascending: false });
 
-    const { data, error } = await client
-      .from("listings")
-      .select(`
-        id,
-        title,
-        description,
-        category,
-        type,
-        price,
-        currency,
-        image_url,
-        created_at,
-        stores (
-          business_name
-        )
-      `)
-      .eq("active", true)
-      .order("created_at", { ascending: false });
+  if (error) {
+    console.error("Marketplace loading error:", error);
 
-    if (error) {
-      console.error("Marketplace loading error:", error);
-      grid.innerHTML = `
-        <div class="message">
-          <h3>We couldn't load the marketplace</h3>
-          <p>${escapeHTML(error.message)}</p>
-          <p>Please refresh the page or try again later.</p>
-        </div>`;
-      count.textContent = "Unable to load listings";
-      return;
-    }
+    grid.innerHTML = `
+      <div class="message">
+        <h3>We couldn't load the marketplace</h3>
+        <p>${escapeHTML(error.message)}</p>
+        <p>Please refresh the page or try again later.</p>
+      </div>`;
 
-    allListings = data || [];
-    renderListings();
+    count.textContent = "Unable to load listings";
+    return;
   }
+
+  allListings = data || [];
 
   document.querySelectorAll(".filter-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach(item => {
-        item.classList.remove("active");
-      });
+    button.classList.toggle("active", button.dataset.filter === currentFilter);
+  });
 
-      button.classList.add("active");
-      currentFilter = button.dataset.filter;
-      renderListings();
+  renderListings();
+
+  if (initialListing) {
+    const matchingListing = allListings.find(item => String(item.id) === initialListing);
+
+    if (matchingListing) {
+      openListing(initialListing);
+    }
+  }
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(item => {
+      item.classList.remove("active");
     });
+
+    button.classList.add("active");
+    currentFilter = button.dataset.filter;
+
+    renderListings();
   });
+});
 
-  searchInput.addEventListener("input", renderListings);
+searchInput.addEventListener("input", renderListings);
 
-  document.getElementById("searchButton").addEventListener("click", renderListings);
+document.getElementById("searchButton").addEventListener("click", renderListings);
 
-  document.getElementById("closeModal").addEventListener("click", () => {
-    modal.classList.remove("show");
-  });
+document.getElementById("closeModal").addEventListener("click", closeModal);
 
-  modal.addEventListener("click", event => {
-    if (event.target === modal) modal.classList.remove("show");
-  });
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeModal();
+});
 
-  loadListings();
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+async function initialiseMarketplace() {
+  await loadCurrentUser();
+  await updateNavigation();
+  await loadListings();
+}
+
+initialiseMarketplace();
 </script>
 
 </body>
